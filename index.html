@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Sindoor &amp; Studs — Hand-painted leather and traditional Indian motif pieces</title>
+    <title>BongPicasso</title>
     <meta
       name="description"
       content="One-of-one hand-painted leather jackets, bags, and accessories where Theyyam, Kolam, and Kalamkari traditions meet brass and nickel studs."
@@ -12,9 +12,9 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('ss-theme');
-          if (saved === 'light' || saved === 'dark') {
-            document.documentElement.setAttribute('data-theme', saved);
+          var saved = localStorage.getItem("ss-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
           }
         } catch (e) {
           // Storage unavailable; stay on dark default.
@@ -22,7 +22,9 @@
       })();
     </script>
   </head>
-  <body class="bg-page text-text font-sans text-body antialiased selection:bg-accent selection:text-on-accent">
+  <body
+    class="bg-page text-text font-sans text-body antialiased selection:bg-accent selection:text-on-accent"
+  >
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

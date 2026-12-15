@@ -1,7 +1,7 @@
-import { motion, useReducedMotion } from 'motion/react';
-import { EASE_ENTRANCE } from '../motionTokens';
-import { TeardropStrip } from './Ornament';
-import { TextRollLink } from './TextRollLink';
+import { motion, useReducedMotion } from "motion/react";
+import { EASE_ENTRANCE } from "../motionTokens";
+import { TeardropStrip } from "./Ornament";
+import { TextRollLink } from "./TextRollLink";
 
 export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
   const shouldReduceMotion = useReducedMotion();
@@ -18,7 +18,7 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
               <li>
                 <TextRollLink
                   href="#made-by-hand"
-                  onClick={(e) => onAnchorClick(e, '#made-by-hand')}
+                  onClick={(e) => onAnchorClick(e, "#made-by-hand")}
                   className="text-muted"
                 >
                   Made by hand
@@ -27,7 +27,7 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
               <li>
                 <TextRollLink
                   href="#process"
-                  onClick={(e) => onAnchorClick(e, '#process')}
+                  onClick={(e) => onAnchorClick(e, "#process")}
                   className="text-muted"
                 >
                   Process
@@ -36,7 +36,7 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
               <li>
                 <TextRollLink
                   href="#pieces"
-                  onClick={(e) => onAnchorClick(e, '#pieces')}
+                  onClick={(e) => onAnchorClick(e, "#pieces")}
                   className="text-muted"
                 >
                   New pieces
@@ -54,7 +54,7 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
               <li>
                 <TextRollLink
                   href="#commission"
-                  onClick={(e) => onAnchorClick(e, '#commission')}
+                  onClick={(e) => onAnchorClick(e, "#commission")}
                   className="text-muted"
                 >
                   Commissions
@@ -83,7 +83,7 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
                 <li>
                   <TextRollLink
                     href="#stay-in-loop"
-                    onClick={(e) => onAnchorClick(e, '#stay-in-loop')}
+                    onClick={(e) => onAnchorClick(e, "#stay-in-loop")}
                     className="text-muted"
                   >
                     Instagram (placeholder)
@@ -92,7 +92,7 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
                 <li>
                   <TextRollLink
                     href="#stay-in-loop"
-                    onClick={(e) => onAnchorClick(e, '#stay-in-loop')}
+                    onClick={(e) => onAnchorClick(e, "#stay-in-loop")}
                     className="text-muted"
                   >
                     YouTube bench notes (placeholder)
@@ -122,7 +122,7 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
             transition={{ duration: 0.7, ease: EASE_ENTRANCE }}
             className="font-display text-[clamp(2.5rem,11vw,7.4rem)] leading-[0.95] text-text will-change-transform"
           >
-            Sindoor &amp; Studs
+            BongPicasso
           </motion.p>
           <p className="mt-3 font-sans text-small text-muted">
             Placeholder brand name. Traditional Indian craft motifs credited to

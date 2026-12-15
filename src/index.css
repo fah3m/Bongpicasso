@@ -4,8 +4,8 @@
 
 /* Size-adjusted fallback faces to prevent CLS when Yatra One & Mukta swap in */
 @font-face {
-  font-family: 'Yatra One Fallback';
-  src: local('Georgia'), local('Times New Roman');
+  font-family: "Yatra One Fallback";
+  src: local("Georgia"), local("Times New Roman");
   size-adjust: 103%;
   ascent-override: 96%;
   descent-override: 26%;
@@ -13,48 +13,57 @@
 }
 
 @font-face {
-  font-family: 'Mukta Fallback';
-  src: local('Segoe UI'), local('Arial');
+  font-family: "Mukta Fallback";
+  src: local("Segoe UI"), local("Arial");
   size-adjust: 97%;
   ascent-override: 102%;
   descent-override: 32%;
   line-gap-override: 0%;
 }
 
+/*
+  Palette drawn from the product itself:
+  - page/surface/raised: dark chestnut buffalo-hide leather
+  - text: rice-paste ivory (the white of Theyyam face paint)
+  - accent: Theyyam vermilion
+  - focus ring: headdress gold
+  - stud: chandi nickel, warmed slightly
+  All text/accent pairs below are >= 4.5:1; line colours are >= 3:1.
+*/
 :root,
-[data-theme='dark'] {
-  --color-page: #222831;
-  --color-surface: #2d333c;
-  --color-raised: #393e46;
-  --color-text: #dfd0b8;
-  --color-muted: #b3a895;
-  --color-accent: #f0642a;
-  --color-on-accent: #222831;
-  --color-line: #948979;
-  --color-hairline: rgba(223, 208, 184, 0.22);
-  --color-focus-ring: #dfd0b8;
-  --color-stud: #c9c6bf;
+[data-theme="dark"] {
+  --color-page: #2a1a14;
+  --color-surface: #33211a;
+  --color-raised: #4a342b;
+  --color-text: #ecdcc0;
+  --color-muted: #bfa88c;
+  --color-accent: #ee5530;
+  --color-on-accent: #2a1a14;
+  --color-line: #8f7a64;
+  --color-hairline: rgba(236, 220, 192, 0.2);
+  --color-focus-ring: #e8b862;
+  --color-stud: #d8cfbd;
 
   /* Inside the studded frame always maintains high-contrast dark/warm ink */
-  --color-frame-line: #948979;
-  --color-frame-text: #dfd0b8;
+  --color-frame-line: #8f7a64;
+  --color-frame-text: #ecdcc0;
 }
 
-[data-theme='light'] {
-  --color-page: #e9dfcb;
-  --color-surface: #dfd0b8;
-  --color-raised: #d3c3a8;
-  --color-text: #222831;
-  --color-muted: #4f4b43;
-  --color-accent: #a93212;
-  --color-on-accent: #f4ecdc;
-  --color-line: #7a6f5d;
-  --color-hairline: rgba(34, 40, 49, 0.3);
-  --color-focus-ring: #222831;
-  --color-stud: #c9c6bf;
+[data-theme="light"] {
+  --color-page: #ece0c8;
+  --color-surface: #e2d3b6;
+  --color-raised: #d6c4a2;
+  --color-text: #2a1a14;
+  --color-muted: #5a4636;
+  --color-accent: #b0310f;
+  --color-on-accent: #f6ecd8;
+  --color-line: #7d6850;
+  --color-hairline: rgba(42, 26, 20, 0.3);
+  --color-focus-ring: #2a1a14;
+  --color-stud: #d8cfbd;
 
-  --color-frame-line: #7a6f5d;
-  --color-frame-text: #222831;
+  --color-frame-line: #7d6850;
+  --color-frame-text: #2a1a14;
 }
 
 @layer base {
@@ -69,7 +78,7 @@
   body {
     background-color: var(--color-page);
     color: var(--color-text);
-    font-family: 'Mukta', 'Mukta Fallback', system-ui, sans-serif;
+    font-family: "Mukta", "Mukta Fallback", system-ui, sans-serif;
     font-weight: 400;
     overflow-x: clip;
   }
@@ -78,11 +87,11 @@
   h2,
   h3,
   h4 {
-    font-family: 'Yatra One', 'Yatra One Fallback', Georgia, serif;
+    font-family: "Yatra One", "Yatra One Fallback", Georgia, serif;
     font-weight: 400;
   }
 
-  /* Prompt override (d): 2px focus ring, 2px offset, sand on dark / ink on light */
+  /* Prompt override (d): 2px focus ring, 2px offset, gold on dark / ink on light */
   :is(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;

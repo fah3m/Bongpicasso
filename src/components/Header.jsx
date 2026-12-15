@@ -1,13 +1,13 @@
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 import {
   motion,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
-} from 'motion/react';
-import { EASE_WIPE } from '../motionTokens';
-import { Button } from './Button';
-import { TextRollLink } from './TextRollLink';
+} from "motion/react";
+import { EASE_WIPE } from "../motionTokens";
+import { Button } from "./Button";
+import { TextRollLink } from "./TextRollLink";
 
 export function Header({
   theme,
@@ -23,7 +23,7 @@ export function Header({
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  useMotionValueEvent(scrollY, 'change', (latest) => {
+  useMotionValueEvent(scrollY, "change", (latest) => {
     const prev = lastYRef.current;
     const delta = latest - prev;
     lastYRef.current = latest;
@@ -50,12 +50,12 @@ export function Header({
   return (
     <motion.header
       animate={{
-        y: hidden && !shouldReduceMotion ? '-100%' : '0%',
+        y: hidden && !shouldReduceMotion ? "-100%" : "0%",
       }}
       transition={{ duration: 0.25, ease: EASE_WIPE }}
       onFocusCapture={() => setHidden(false)}
       className={`fixed top-0 left-0 right-0 z-40 bg-page transition-colors duration-200 ${
-        scrolled ? 'border-b border-hairline' : 'border-b border-transparent'
+        scrolled ? "border-b border-hairline" : "border-b border-transparent"
       }`}
     >
       <div className="mx-auto max-w-site px-5 md:px-10 py-3.5 flex items-center justify-between gap-3">
@@ -64,17 +64,17 @@ export function Header({
           onClick={onHomeClick}
           className="font-display text-[1.35rem] sm:text-[1.55rem] leading-none text-text shrink-0"
         >
-          Sindoor &amp; Studs
+          BongPicasso
         </TextRollLink>
 
         <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
             className="border border-hairline px-2.5 py-1.5 text-small font-sans text-muted hover:text-text hover:border-line transition-colors duration-200 cursor-pointer"
           >
-            {theme === 'dark' ? 'Light' : 'Dark'}
+            {theme === "dark" ? "Light" : "Dark"}
           </button>
 
           <button
