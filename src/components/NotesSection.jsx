@@ -1,8 +1,8 @@
-import { motion, useReducedMotion } from 'motion/react';
-import { workshopNotes } from '../data/products';
-import { EASE_ENTRANCE, EASE_WIPE } from '../motionTokens';
-import { Placeholder } from './Placeholder';
-import { SplitMaskHeading } from './SplitMaskHeading';
+import { motion, useReducedMotion } from "motion/react";
+import { workshopNotes } from "../data/products";
+import { EASE_ENTRANCE, EASE_WIPE } from "../motionTokens";
+import { Placeholder } from "./Placeholder";
+import { SplitMaskHeading } from "./SplitMaskHeading";
 
 export default function NotesSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -51,7 +51,7 @@ export default function NotesSection() {
                   <div
                     className="transition-transform duration-200 group-hover:scale-[1.04] group-focus-visible:scale-[1.04] will-change-transform"
                     style={{
-                      transitionTimingFunction: `cubic-bezier(${EASE_WIPE.join(',')})`,
+                      transitionTimingFunction: `cubic-bezier(${EASE_WIPE.join(",")})`,
                     }}
                   >
                     <Placeholder
@@ -77,7 +77,7 @@ export default function NotesSection() {
                       aria-hidden="true"
                       className="block h-px w-full bg-line origin-left scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-200 mt-1"
                       style={{
-                        transitionTimingFunction: `cubic-bezier(${EASE_WIPE.join(',')})`,
+                        transitionTimingFunction: `cubic-bezier(${EASE_WIPE.join(",")})`,
                       }}
                     />
                   </span>

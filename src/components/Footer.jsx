@@ -122,7 +122,7 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
             transition={{ duration: 0.7, ease: EASE_ENTRANCE }}
             className="font-display text-[clamp(2.5rem,11vw,7.4rem)] leading-[0.95] text-text will-change-transform"
           >
-            BongPicasso
+            BongPicasso Studios
           </motion.p>
           <p className="mt-3 font-sans text-small text-muted">
             Placeholder brand name. Traditional Indian craft motifs credited to

@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { featuredPieces } from '../data/products';
-import { EASE_WIPE } from '../motionTokens';
-import { Button } from './Button';
-import { Placeholder } from './Placeholder';
-import { ProductCard } from './ProductCard';
-import { SplitMaskHeading } from './SplitMaskHeading';
-import { StuddedFrame } from './StuddedFrame';
+import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { featuredPieces, pieceCount } from "../data/products";
+import { EASE_WIPE } from "../motionTokens";
+import { Button } from "./Button";
+import { Placeholder } from "./Placeholder";
+import { ProductCard } from "./ProductCard";
+import { SplitMaskHeading } from "./SplitMaskHeading";
+import { StuddedFrame } from "./StuddedFrame";
 
 export default function NewPiecesSection({ onOpenArchive }) {
-  const [viewMode, setViewMode] = useState('list');
+  const [viewMode, setViewMode] = useState("list");
   const [activeIndex, setActiveIndex] = useState(0);
   const [pieceViewIdx, setPieceViewIdx] = useState(0);
   const shouldReduceMotion = useReducedMotion();
@@ -19,7 +19,7 @@ export default function NewPiecesSection({ onOpenArchive }) {
     activePiece.views?.[pieceViewIdx] ||
     (activePiece.image
       ? {
-          id: 'default',
+          id: "default",
           src: activePiece.image,
           width: activePiece.imgWidth,
           height: activePiece.imgHeight,
@@ -54,24 +54,24 @@ export default function NewPiecesSection({ onOpenArchive }) {
           >
             <button
               type="button"
-              onClick={() => setViewMode('list')}
-              aria-pressed={viewMode === 'list'}
+              onClick={() => setViewMode("list")}
+              aria-pressed={viewMode === "list"}
               className={`px-3.5 py-1.5 text-small font-sans font-semibold transition-colors duration-200 cursor-pointer ${
-                viewMode === 'list'
-                  ? 'bg-accent text-on-accent'
-                  : 'bg-transparent text-muted hover:text-text'
+                viewMode === "list"
+                  ? "bg-accent text-on-accent"
+                  : "bg-transparent text-muted hover:text-text"
               }`}
             >
               List
             </button>
             <button
               type="button"
-              onClick={() => setViewMode('grid')}
-              aria-pressed={viewMode === 'grid'}
+              onClick={() => setViewMode("grid")}
+              aria-pressed={viewMode === "grid"}
               className={`px-3.5 py-1.5 text-small font-sans font-semibold border-l border-hairline transition-colors duration-200 cursor-pointer ${
-                viewMode === 'grid'
-                  ? 'bg-accent text-on-accent'
-                  : 'bg-transparent text-muted hover:text-text'
+                viewMode === "grid"
+                  ? "bg-accent text-on-accent"
+                  : "bg-transparent text-muted hover:text-text"
               }`}
             >
               Grid
@@ -80,7 +80,7 @@ export default function NewPiecesSection({ onOpenArchive }) {
         </div>
 
         {/* Desktop interactive 01-04 list + sticky studded preview swap */}
-        {viewMode === 'list' && (
+        {viewMode === "list" && (
           <div className="hidden md:grid md:grid-cols-12 gap-10 lg:gap-12 items-start">
             <ul className="md:col-span-7 border-t border-hairline divide-y divide-hairline">
               {featuredPieces.map((piece, idx) => {
@@ -101,13 +101,13 @@ export default function NewPiecesSection({ onOpenArchive }) {
                         setActiveIndex(idx);
                         setPieceViewIdx(0);
                       }}
-                      aria-current={isSelected ? 'true' : undefined}
+                      aria-current={isSelected ? "true" : undefined}
                       className="group w-full text-left py-6 flex items-baseline justify-between gap-4 cursor-pointer"
                     >
                       <div className="flex items-baseline gap-4 min-w-0">
                         <span
                           className={`font-sans text-small shrink-0 transition-colors duration-200 ${
-                            isSelected ? 'text-accent' : 'text-muted'
+                            isSelected ? "text-accent" : "text-muted"
                           }`}
                         >
                           {piece.index}
@@ -116,8 +116,8 @@ export default function NewPiecesSection({ onOpenArchive }) {
                           <span
                             className={`block font-display text-[1.45rem] lg:text-[1.75rem] leading-tight transition-colors duration-200 ${
                               isSelected
-                                ? 'text-accent'
-                                : 'text-text group-hover:text-accent'
+                                ? "text-accent"
+                                : "text-text group-hover:text-accent"
                             }`}
                           >
                             {piece.name}
@@ -136,8 +136,8 @@ export default function NewPiecesSection({ onOpenArchive }) {
                           aria-hidden="true"
                           className={`font-sans text-body transition-transform duration-200 ${
                             isSelected
-                              ? 'translate-x-1 text-accent'
-                              : 'text-muted group-hover:translate-x-1'
+                              ? "translate-x-1 text-accent"
+                              : "text-muted group-hover:translate-x-1"
                           }`}
                         >
                           →
@@ -152,13 +152,13 @@ export default function NewPiecesSection({ onOpenArchive }) {
             <div className="md:col-span-5 md:sticky md:top-24">
               <StuddedFrame size="lg" hovered={false}>
                 <motion.div
-                  key={`${activePiece.id}-${activePieceView?.id || 'placeholder'}`}
+                  key={`${activePiece.id}-${activePieceView?.id || "placeholder"}`}
                   initial={
                     shouldReduceMotion
-                      ? { clipPath: 'inset(0 0% 0 0)' }
-                      : { clipPath: 'inset(0 100% 0 0)' }
+                      ? { clipPath: "inset(0 0% 0 0)" }
+                      : { clipPath: "inset(0 100% 0 0)" }
                   }
-                  animate={{ clipPath: 'inset(0 0% 0 0)' }}
+                  animate={{ clipPath: "inset(0 0% 0 0)" }}
                   transition={{
                     duration: shouldReduceMotion ? 0 : 0.4,
                     ease: EASE_WIPE,
@@ -191,8 +191,8 @@ export default function NewPiecesSection({ onOpenArchive }) {
                       aria-pressed={pieceViewIdx === vIdx}
                       className={`px-2.5 py-1 font-sans text-small border cursor-pointer transition-colors duration-150 ${
                         pieceViewIdx === vIdx
-                          ? 'bg-accent text-on-accent border-accent font-semibold'
-                          : 'bg-transparent text-muted border-hairline hover:text-text hover:border-line'
+                          ? "bg-accent text-on-accent border-accent font-semibold"
+                          : "bg-transparent text-muted border-hairline hover:text-text hover:border-line"
                       }`}
                     >
                       {view.label}
@@ -217,9 +217,9 @@ export default function NewPiecesSection({ onOpenArchive }) {
         {/* Animated Grid view (desktop when toggled) + always stacked cards on touch/small screens */}
         <div
           className={
-            viewMode === 'grid'
-              ? 'grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-12'
-              : 'grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-12 md:hidden'
+            viewMode === "grid"
+              ? "grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-12"
+              : "grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-12 md:hidden"
           }
         >
           {featuredPieces.map((piece) => (
@@ -228,13 +228,8 @@ export default function NewPiecesSection({ onOpenArchive }) {
         </div>
 
         <div className="mt-12 pt-8 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
-          <p className="font-sans text-small text-muted max-w-[50ch]">
-            Theyyam jacket is the active studio piece. All remaining entries in
-            the 20-piece index are placeholders.
-          </p>
-
           <Button variant="outline" onClick={onOpenArchive}>
-            See all pieces (20)
+            See all pieces ({pieceCount})
           </Button>
         </div>
       </div>

@@ -1,0 +1,317 @@
+[
+  {
+    "id": "theyyam-leather-jacket",
+    "name": "Theyyam painted leather jacket",
+    "category": "Jackets",
+    "price": 125000,
+    "status": "live",
+    "featured": true,
+    "material": "Full-grain buffalo hide, acrylic leather paint laid freehand, hand-set chandi nickel cone studs.",
+    "summary": "Hand-painted Theyyam crown and facial linework across the back panel with nickel cone studs.",
+    "craftNote": "Motif adapted from northern Kerala Theyyam headgear and face paint on dark hide.",
+    "images": [
+      {
+        "src": "/img/theyyam-back.webp",
+        "alt": "Back view of the Theyyam painted dark mahogany leather jacket showing the full crimson and cream motif",
+        "label": "Back",
+        "width": 466,
+        "height": 582
+      },
+      {
+        "src": "/img/theyyam-front.webp",
+        "alt": "Front view of the mahogany leather biker jacket showing ribbed shoulder panels, metal collar snaps, and full zip",
+        "label": "Front",
+        "width": 446,
+        "height": 570
+      },
+      {
+        "src": "/img/theyyam-side.webp",
+        "alt": "Side profile of the mahogany leather jacket showing curved sleeve cut and waist pocket seam",
+        "label": "Side",
+        "width": 340,
+        "height": 582
+      },
+      {
+        "src": "/img/theyyam-face.webp",
+        "alt": "Close-up of the hand-painted Theyyam face motif with beaded crown border on leather",
+        "label": "Close-up",
+        "width": 330,
+        "height": 414
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "collar-studs",
+        "x": 49,
+        "y": 9,
+        "label": "Collar studs",
+        "note": "Hand-set chandi nickel cone studs punched through double-layer lapel hide (placeholder note)."
+      },
+      {
+        "id": "theyyam-crown",
+        "x": 50,
+        "y": 37,
+        "label": "Painted motif",
+        "note": "Hand-painted with flexible acrylic leather paint over sealed buffalo grain (placeholder note)."
+      },
+      {
+        "id": "shoulder-yoke",
+        "x": 20,
+        "y": 44,
+        "label": "Buffalo hide",
+        "note": "Drum-dyed full-grain buffalo hide, 1.4mm panel cut for structured drape (placeholder note)."
+      },
+      {
+        "id": "cuff-rivets",
+        "x": 50,
+        "y": 82,
+        "label": "Edge seal",
+        "note": "Hand-burnished raw edge sealed with beeswax and pigment coat (placeholder note)."
+      }
+    ]
+  },
+  {
+    "id": "kolam-crossbody-satchel",
+    "name": "Kolam linework satchel",
+    "category": "Bags",
+    "price": 24500,
+    "status": "placeholder",
+    "featured": true,
+    "material": "Vegetable-tanned goat leather, chalk-cream and sindoor Kolam knot geometry, brass dome studs.",
+    "summary": "Structured satchel painted with continuous Tamil Kolam loop geometry along the storm flap.",
+    "images": []
+  },
+  {
+    "id": "kalamkari-vest",
+    "name": "Kalamkari vine waistcoat",
+    "category": "Jackets",
+    "price": 42000,
+    "status": "placeholder",
+    "featured": true,
+    "material": "Matte split cowhide, Srikalahasti-style hand-drawn floral vine in ochre and sindoor, steel rim studs.",
+    "summary": "Sleeveless cowhide vest bordered with hand-drawn botanical scrollwork and steel studs.",
+    "images": []
+  },
+  {
+    "id": "spiral-cuff-pair",
+    "name": "Double-wrap spiral cuff",
+    "category": "Cuffs & belts",
+    "price": 8500,
+    "status": "placeholder",
+    "featured": true,
+    "material": "4mm harness leather, brushed line-pigment spiral stamp, twin rows of hand-peened nickel rivets.",
+    "summary": "Heavy wrist wrap stamped with a single coil mark and anchored by twin rivet rows.",
+    "images": []
+  },
+  {
+    "id": "teardrop-moto-jacket",
+    "name": "Teardrop moto jacket",
+    "category": "Jackets",
+    "price": 88000,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Drum-dyed buffalo hide, painted teardrop yoke, 64 cone studs.",
+    "images": [
+      {
+        "src": "/img/agni-back.webp",
+        "alt": "Teardrop moto jacket crafted in dark leather with hand-painted motif and metal studs",
+        "width": 416,
+        "height": 615
+      }
+    ]
+  },
+  {
+    "id": "haldi-ruled-garrison-belt",
+    "name": "Haldi-ruled garrison belt",
+    "category": "Cuffs & belts",
+    "price": 12000,
+    "status": "placeholder",
+    "featured": false,
+    "material": "4mm bridle strap, hand-ruled pigment lines, brass roller buckle.",
+    "images": []
+  },
+  {
+    "id": "scroll-leaf-guitar-strap",
+    "name": "Scroll-leaf guitar strap",
+    "category": "Straps",
+    "price": 18500,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Pull-up hide, Kalamkari scroll-leaf border, reinforced keeper.",
+    "images": []
+  },
+  {
+    "id": "kolam-card-sleeve",
+    "name": "Kolam card sleeve",
+    "category": "Bags",
+    "price": 5500,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Vegetable-tanned goat leather, single-line Kolam motif, 4 corner rivets.",
+    "images": []
+  },
+  {
+    "id": "studded-saddle-pouch",
+    "name": "Studded saddle pouch",
+    "category": "Bags",
+    "price": 19000,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Split cowhide, painted spiral flap, hand-peened chandi dome studs.",
+    "images": []
+  },
+  {
+    "id": "kalamkari-camera-strap",
+    "name": "Kalamkari camera strap",
+    "category": "Straps",
+    "price": 14000,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Supple harness hide, fine brush vinework, solid brass rings.",
+    "images": []
+  },
+  {
+    "id": "four-row-wrist-cuff",
+    "name": "Four-row wrist cuff",
+    "category": "Cuffs & belts",
+    "price": 9500,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Heavy shoulder leather, four parallel rows of nickel cone studs.",
+    "images": []
+  },
+  {
+    "id": "painted-collar-vest",
+    "name": "Painted collar vest",
+    "category": "Jackets",
+    "price": 46000,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Matte buffalo vest, vermilion collar motif, steel eyelets.",
+    "images": []
+  },
+  {
+    "id": "spiral-key-tether",
+    "name": "Spiral key tether",
+    "category": "Cuffs & belts",
+    "price": 4800,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Bridle leather loop, stamped spiral tag, cast brass snap.",
+    "images": []
+  },
+  {
+    "id": "theyyam-sleeve-panel-jacket",
+    "name": "Theyyam sleeve-panel jacket",
+    "category": "Jackets",
+    "price": 108000,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Full-grain hide, painted forearm panels, chandi cuff studs.",
+    "images": [
+      {
+        "src": "/img/theyyam-front.webp",
+        "alt": "Theyyam sleeve-panel jacket crafted in dark leather with hand-painted motif and metal studs",
+        "width": 446,
+        "height": 570
+      }
+    ]
+  },
+  {
+    "id": "chalk-grid-field-bag",
+    "name": "Chalk-grid field bag",
+    "category": "Bags",
+    "price": 29000,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Waxed canvas and goat leather trim, hand-painted Kolam grid.",
+    "images": []
+  },
+  {
+    "id": "hand-ruled-bass-strap",
+    "name": "Hand-ruled bass strap",
+    "category": "Straps",
+    "price": 21000,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Extra-wide 80mm leather strap, painted border, steel rivets.",
+    "images": []
+  },
+  {
+    "id": "twin-buckle-leather-belt",
+    "name": "Twin-buckle leather belt",
+    "category": "Cuffs & belts",
+    "price": 15500,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Double-tongue bridle belt, painted tip, brass keepers.",
+    "images": []
+  },
+  {
+    "id": "teardrop-shoulder-satchel",
+    "name": "Teardrop shoulder satchel",
+    "category": "Bags",
+    "price": 31000,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Structured cowhide box bag, teardrop border, nickel studs.",
+    "images": []
+  },
+  {
+    "id": "single-spiral-jacket",
+    "name": "Single-spiral jacket",
+    "category": "Jackets",
+    "price": 79000,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Minimal cut buffalo jacket, single large back spiral, clean cuffs.",
+    "images": [
+      {
+        "src": "/img/vayu-back.webp",
+        "alt": "Single-spiral jacket crafted in dark leather with hand-painted motif and metal studs",
+        "width": 370,
+        "height": 566
+      }
+    ]
+  },
+  {
+    "id": "burnished-studio-apron",
+    "name": "Burnished studio apron",
+    "category": "Straps",
+    "price": 16500,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Work-grade split hide apron with brass grommets and paint marks.",
+    "images": []
+  },
+  {
+    "id": "kolam-drum-case-strap",
+    "name": "Kolam drum-case strap",
+    "category": "Straps",
+    "price": 17500,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Load-bearing harness strap, painted knot geometry, steel clasps.",
+    "images": []
+  },
+  {
+    "id": "chandi-rim-belt",
+    "name": "Chandi-rim belt",
+    "category": "Cuffs & belts",
+    "price": 13500,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Bridle leather belt lined end to end with flat silver rivets.",
+    "images": []
+  },
+  {
+    "id": "kalamkari-tool-roll",
+    "name": "Kalamkari tool roll",
+    "category": "Bags",
+    "price": 11500,
+    "status": "placeholder",
+    "featured": false,
+    "material": "Eight-slot waxed hide roll for brushes and awls, tie-chord closure.",
+    "images": []
+  }
+]

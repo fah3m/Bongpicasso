@@ -64,7 +64,7 @@ export function Header({
           onClick={onHomeClick}
           className="font-display text-[1.35rem] sm:text-[1.55rem] leading-none text-text shrink-0"
         >
-          BongPicasso
+          BongPicasso Studios
         </TextRollLink>
 
         <div className="flex items-center gap-2.5 sm:gap-3">

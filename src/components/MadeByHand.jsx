@@ -1,66 +1,98 @@
+import { motion, useReducedMotion } from "framer-motion";
+
 import { Placeholder } from "./Placeholder";
 import { SplitMaskHeading } from "./SplitMaskHeading";
-import { TextRollLink } from "./TextRollLink";
 
-const STEPS = [
-  "We start with full-grain buffalo and vegetable-tanned goat hide, chosen for dense grain and a firm drape.",
-  "Four thin coats of flexible acrylic leather paint go on sealed grain, so the colour stays deep and doesn't crack at elbows, collars or straps.",
-  "Motifs come from Theyyam, Kolam and Kalamkari, with credit. Sacred figures never go on footwear or anything that touches the floor.",
+// Files in /public are served from the site root (no "/public" prefix)
+const MAKER_PHOTO = "/img/pritam.webp";
+
+const MAKER_INTRO =
+  "I'm Pritam, and apparently, I have a habit of looking at plain jackets and thinking, “I could do something absolutely ridiculous with that.”";
+
+const MAKER_BODY = [
+  "What started as a passion for art and experimenting has turned into a little world of hand-painted jackets, desi influences, punk aesthetics and unapologetic creativity.",
+  "No mass production, no copy-paste designs. Just original ideas, a paintbrush, and probably a little too much imagination.",
 ];
 
-export function MadeByHand({ onAnchorClick }) {
+const MAKER_CLOSER = "Because life's too short to wear boring jackets!";
+
+// Soft fade-up when scrolled into view
+function Reveal({ children, delay = 0, className = "" }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function MadeByHand() {
   return (
     <section
       id="made-by-hand"
       aria-labelledby="made-by-hand-heading"
       className="bg-page py-16 md:py-28 border-b border-hairline"
     >
-      <div className="mx-auto max-w-site px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-        {/* Left: heading, one line, image */}
-        <div className="lg:col-span-5">
-          <SplitMaskHeading
-            as="h2"
-            id="made-by-hand-heading"
-            className="font-display text-section text-text mb-4"
-          >
-            Made by hand
-          </SplitMaskHeading>
+      <div className="mx-auto max-w-site px-5 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          {/* Left: the artist */}
+          <Reveal className="lg:col-span-5">
+            <div className="relative w-full max-w-sm mx-auto lg:mx-0">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-3 translate-y-3 border border-accent/60"
+              />
+              <div className="relative border border-hairline bg-page">
+                <Placeholder
+                  src={MAKER_PHOTO}
+                  imgWidth={800}
+                  imgHeight={1000}
+                  alt="Portrait of Pritam, the artist behind BongPicasso"
+                  caption="Photo of Pritam pending"
+                  frameMode={false}
+                />
+              </div>
+            </div>
+          </Reveal>
 
-          <p className="font-sans text-small text-muted max-w-[36ch] mb-8">
-            Every cut, brushstroke and rivet stays in the studio, from raw hide
-            to finished piece.
-          </p>
-
-          <div className="w-full max-w-sm border border-hairline">
-            <Placeholder
-              imgWidth={800}
-              imgHeight={1000}
-              alt="Workshop photograph"
-              caption="Workshop photograph pending"
-              frameMode={false}
-            />
-          </div>
-        </div>
-
-        {/* Right: three steps and a link */}
-        <div className="lg:col-span-7">
-          {STEPS.map((text) => (
-            <p
-              key={text}
-              className="border-t border-hairline py-6 font-sans text-lg md:text-xl leading-relaxed text-text max-w-[54ch]"
+          {/* Right: the story */}
+          <div className="lg:col-span-7">
+            <SplitMaskHeading
+              as="h2"
+              id="made-by-hand-heading"
+              className="font-display text-section text-text mb-8"
             >
-              {text}
-            </p>
-          ))}
+              Meet the maker
+            </SplitMaskHeading>
 
-          <div className="border-t border-hairline pt-6">
-            <TextRollLink
-              href="#process"
-              onClick={(e) => onAnchorClick(e, "#process")}
-              className="font-sans font-semibold text-small text-text border-b border-line pb-0.5"
-            >
-              See the process
-            </TextRollLink>
+            <Reveal delay={0.05}>
+              <p className="font-sans text-xl md:text-2xl font-medium leading-snug text-text max-w-[42ch] mb-6">
+                {MAKER_INTRO}
+              </p>
+            </Reveal>
+
+            {MAKER_BODY.map((text, i) => (
+              <Reveal key={text} delay={0.1 + i * 0.08}>
+                <p className="font-sans text-base md:text-lg leading-relaxed text-text/80 max-w-[54ch] mb-4">
+                  {text}
+                </p>
+              </Reveal>
+            ))}
+
+            <Reveal delay={0.3}>
+              <div className="mt-8 flex items-center gap-4">
+                <span aria-hidden="true" className="h-px w-10 bg-accent" />
+                <p className="font-sans text-base md:text-lg font-semibold text-accent">
+                  {MAKER_CLOSER}
+                </p>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>

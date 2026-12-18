@@ -1,17 +1,14 @@
-import { useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { EASE_ENTRANCE, EASE_WIPE } from '../motionTokens';
-import { Button } from './Button';
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { EASE_ENTRANCE, EASE_WIPE } from "../motionTokens";
+import { Button } from "./Button";
 
 const MENU_ITEMS = [
-  { marker: '[A]', label: 'Hero', href: '#top' },
-  { marker: '[C]', label: 'Made by hand', href: '#made-by-hand' },
-  { marker: '[D]', label: 'Process', href: '#process' },
-  { marker: '[E]', label: 'Pieces', count: '20', href: '#pieces' },
-  { marker: '[F]', label: 'Notes from the workshop', href: '#notes' },
-  { marker: '[G]', label: 'Craft credentials', href: '#credentials' },
-  { marker: '[H]', label: 'Commission', href: '#commission' },
-  { marker: '[I]', label: 'Stay in the loop', href: '#stay-in-loop' },
+  { marker: "[A]", label: "Home", href: "#top" },
+  { marker: "[E]", label: "Pieces", count: "20", href: "#pieces" },
+  { marker: "[F]", label: "Notes from the workshop", href: "#notes" },
+  { marker: "[G]", label: "Craft credentials", href: "#credentials" },
+  { marker: "[H]", label: "Commission", href: "#commission" },
 ];
 
 export function MenuOverlay({
@@ -30,22 +27,22 @@ export function MenuOverlay({
 
     const focusReturnEl = returnFocusRef?.current;
     const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 
     if (closeBtnRef.current) {
       closeBtnRef.current.focus();
     }
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         e.preventDefault();
         onClose();
         return;
       }
 
-      if (e.key === 'Tab' && dialogRef.current) {
+      if (e.key === "Tab" && dialogRef.current) {
         const focusables = dialogRef.current.querySelectorAll(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
         );
         if (focusables.length === 0) return;
         const first = focusables[0];
@@ -61,10 +58,10 @@ export function MenuOverlay({
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown);
       if (focusReturnEl) {
         focusReturnEl.focus();
       }
@@ -81,10 +78,10 @@ export function MenuOverlay({
       aria-label="Site navigation"
       initial={
         shouldReduceMotion
-          ? { clipPath: 'inset(0 0 0% 0)' }
-          : { clipPath: 'inset(0 0 100% 0)' }
+          ? { clipPath: "inset(0 0 0% 0)" }
+          : { clipPath: "inset(0 0 100% 0)" }
       }
-      animate={{ clipPath: 'inset(0 0 0% 0)' }}
+      animate={{ clipPath: "inset(0 0 0% 0)" }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: EASE_WIPE }}
       className="fixed inset-0 z-50 bg-page text-text overflow-y-auto will-change-[clip-path]"
     >
@@ -113,8 +110,10 @@ export function MenuOverlay({
                     onClose();
                     onNavigate(e, item.href);
                   }}
-                  initial={shouldReduceMotion ? false : { y: '105%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
+                  initial={
+                    shouldReduceMotion ? false : { y: "105%", opacity: 0 }
+                  }
+                  animate={{ y: "0%", opacity: 1 }}
                   transition={{
                     duration: 0.48,
                     delay: shouldReduceMotion ? 0 : 0.08 + idx * 0.035,

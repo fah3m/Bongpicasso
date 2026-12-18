@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { StuddedFrame } from './StuddedFrame';
-import { Placeholder } from './Placeholder';
-import { EASE_WIPE } from '../motionTokens';
+import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { StuddedFrame } from "./StuddedFrame";
+import { Placeholder } from "./Placeholder";
+import { EASE_WIPE } from "../motionTokens";
 
 export function ProductCard({ product, layout = false }) {
   const [active, setActive] = useState(false);
@@ -50,7 +50,7 @@ export function ProductCard({ product, layout = false }) {
             </span>
           )}
           <span className="inline-block border border-line px-2 py-0.5 font-sans text-small text-text leading-tight">
-            {product.tag}
+            {product.isSold ? "Sold" : product.tag}
           </span>
         </div>
 
@@ -59,7 +59,7 @@ export function ProductCard({ product, layout = false }) {
             href={`#piece-${product.id}`}
             onClick={(e) => e.preventDefault()}
             className={`inline-block transition-colors duration-200 ${
-              active ? 'text-accent' : 'text-text'
+              active ? "text-accent" : "text-text"
             }`}
           >
             {product.name}

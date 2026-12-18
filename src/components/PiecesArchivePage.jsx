@@ -1,17 +1,13 @@
-import { useState } from 'react';
-import { allPieces } from '../data/products';
-import { Button } from './Button';
-import { ProductCard } from './ProductCard';
-
-const TYPES = ['All', 'Jackets', 'Bags', 'Cuffs & belts', 'Straps'];
+import { useState } from "react";
+import { allPieces, categories } from "../data/products";
+import { Button } from "./Button";
+import { ProductCard } from "./ProductCard";
 
 export default function PiecesArchivePage({ onBackHome }) {
-  const [filter, setFilter] = useState('All');
+  const [filter, setFilter] = useState("All");
 
   const items =
-    filter === 'All'
-      ? allPieces
-      : allPieces.filter((p) => p.type === filter);
+    filter === "All" ? allPieces : allPieces.filter((p) => p.type === filter);
 
   return (
     <section
@@ -22,9 +18,12 @@ export default function PiecesArchivePage({ onBackHome }) {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-6 mb-10">
           <div>
             <span className="block font-sans text-small text-muted mb-2">
-              Archive stub · 20 pieces
+              Archive · {allPieces.length} pieces
             </span>
-            <h1 id="archive-heading" className="font-display text-section text-text">
+            <h1
+              id="archive-heading"
+              className="font-display text-section text-text"
+            >
               All studio pieces
             </h1>
           </div>
@@ -39,7 +38,7 @@ export default function PiecesArchivePage({ onBackHome }) {
           aria-label="Filter pieces by category"
           className="flex flex-wrap gap-2 mb-10"
         >
-          {TYPES.map((type) => (
+          {categories.map((type) => (
             <button
               key={type}
               type="button"
@@ -47,8 +46,8 @@ export default function PiecesArchivePage({ onBackHome }) {
               aria-pressed={filter === type}
               className={`px-3.5 py-1.5 font-sans text-small border transition-colors duration-200 cursor-pointer ${
                 filter === type
-                  ? 'bg-accent text-on-accent border-accent font-semibold'
-                  : 'bg-transparent text-muted border-hairline hover:text-text hover:border-line'
+                  ? "bg-accent text-on-accent border-accent font-semibold"
+                  : "bg-transparent text-muted border-hairline hover:text-text hover:border-line"
               }`}
             >
               {type}
