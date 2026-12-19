@@ -124,15 +124,16 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
           </motion.p>
 
           <p className="mt-3 font-sans text-small text-muted">
-            Made by and{" "}
+            Made by{" "}
             <a
               href="https://github.com/enukelp"
               target="_blank"
               rel="noopener noreferrer"
               className={creditLinkClass}
             >
-              Anukalp
+              Anukalp{" "}
             </a>
+            and{" "}
             <a
               href="https://github.com/fah3m"
               target="_blank"

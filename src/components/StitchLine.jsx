@@ -1,11 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const SECTION_IDS = ['top', 'marquee', 'made-by-hand', 'process', 'pieces', 'notes', 'credentials', 'commission', 'stay-in-loop'];
+const SECTION_IDS = [
+  "hero",
+  "marquee",
+  "made-by-hand",
+  "process",
+  "pieces",
+  "notes",
+  "credentials",
+  "commission",
+  "stay-in-loop",
+];
 
 /**
  * Signature left-margin dashed stitch line (desktop only).
@@ -24,8 +34,9 @@ export function StitchLine({ disabled = false }) {
         ScrollTrigger.refresh();
       }
     };
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => document.removeEventListener('visibilitychange', handleVisibility);
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () =>
+      document.removeEventListener("visibilitychange", handleVisibility);
   }, [disabled]);
 
   useGSAP(
@@ -36,44 +47,48 @@ export function StitchLine({ disabled = false }) {
 
       const mm = gsap.matchMedia();
 
-      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-        const len = 1000;
-        gsap.set(pathEl, {
-          strokeDasharray: '6 7',
-          strokeDashoffset: len,
-        });
-
-        const scrubTween = gsap.to(pathEl, {
-          strokeDashoffset: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: true,
-          },
-        });
-
-        const sectionTriggers = SECTION_IDS.map((id, idx) => {
-          const target = document.getElementById(id);
-          if (!target) return null;
-          return ScrollTrigger.create({
-            trigger: target,
-            start: 'top 55%',
-            onEnter: () => setActiveIndex((prev) => Math.max(prev, idx)),
-            onLeaveBack: () => setActiveIndex((prev) => Math.min(prev, Math.max(0, idx - 1))),
+      mm.add(
+        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const len = 1000;
+          gsap.set(pathEl, {
+            strokeDasharray: "6 7",
+            strokeDashoffset: len,
           });
-        }).filter(Boolean);
 
-        return () => {
-          scrubTween.kill();
-          sectionTriggers.forEach((t) => t.kill());
-        };
-      });
+          const scrubTween = gsap.to(pathEl, {
+            strokeDashoffset: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: true,
+            },
+          });
+
+          const sectionTriggers = SECTION_IDS.map((id, idx) => {
+            const target = document.getElementById(id);
+            if (!target) return null;
+            return ScrollTrigger.create({
+              trigger: target,
+              start: "top 55%",
+              onEnter: () => setActiveIndex((prev) => Math.max(prev, idx)),
+              onLeaveBack: () =>
+                setActiveIndex((prev) => Math.min(prev, Math.max(0, idx - 1))),
+            });
+          }).filter(Boolean);
+
+          return () => {
+            scrubTween.kill();
+            sectionTriggers.forEach((t) => t.kill());
+          };
+        },
+      );
 
       return () => mm.revert();
     },
-    { dependencies: [disabled] }
+    { dependencies: [disabled] },
   );
 
   if (disabled) return null;
@@ -107,14 +122,17 @@ export function StitchLine({ disabled = false }) {
             <span
               key={id}
               style={{
-                transform: stamped ? 'scale(1)' : 'scale(1.55)',
+                transform: stamped ? "scale(1)" : "scale(1.55)",
                 opacity: stamped ? 1 : 0.25,
                 transition:
-                  'transform 180ms cubic-bezier(0.76, 0, 0.24, 1), opacity 180ms cubic-bezier(0.76, 0, 0.24, 1)',
+                  "transform 180ms cubic-bezier(0.76, 0, 0.24, 1), opacity 180ms cubic-bezier(0.76, 0, 0.24, 1)",
               }}
               className="block w-2 h-2 will-change-transform"
             >
-              <svg viewBox="0 0 10 10" className="block w-full h-full text-stud">
+              <svg
+                viewBox="0 0 10 10"
+                className="block w-full h-full text-stud"
+              >
                 <circle cx="5" cy="5" r="4.5" fill="currentColor" />
               </svg>
             </span>
