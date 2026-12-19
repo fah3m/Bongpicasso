@@ -21,6 +21,9 @@ const SECTION_IDS = [
  * Signature left-margin dashed stitch line (desktop only).
  * Scrubs SVG stroke-dashoffset with scroll and stamps stud markers at each section passed.
  * Pauses when document is hidden or reduced-motion is enabled.
+ *
+ * Section lookup happens on every scroll / refresh (not once at mount) because
+ * most sections are lazy-loaded and do not exist yet when this component mounts.
  */
 export function StitchLine({ disabled = false }) {
   const lineRef = useRef(null);
@@ -56,6 +59,27 @@ export function StitchLine({ disabled = false }) {
             strokeDashoffset: len,
           });
 
+          // Highest section whose top has crossed 55% of the viewport.
+          // Re-queries the DOM each time so lazy sections are picked up
+          // as soon as they mount.
+          // Falls back to the nth direct child of <main> when a section has no
+          // matching id. Only used once all sections have loaded (child count
+          // matches), so the Suspense fallback div can't throw it off.
+          const updateActive = () => {
+            const line = window.innerHeight * 0.55;
+            const main = document.getElementById("main-content");
+            const kids = main ? Array.from(main.children) : [];
+            const useKids = kids.length === SECTION_IDS.length;
+            let next = 0;
+            for (let i = 0; i < SECTION_IDS.length; i += 1) {
+              const el =
+                document.getElementById(SECTION_IDS[i]) ||
+                (useKids ? kids[i] : null);
+              if (el && el.getBoundingClientRect().top <= line) next = i;
+            }
+            setActiveIndex((prev) => (prev === next ? prev : next));
+          };
+
           const scrubTween = gsap.to(pathEl, {
             strokeDashoffset: 0,
             ease: "none",
@@ -64,24 +88,36 @@ export function StitchLine({ disabled = false }) {
               start: "top top",
               end: "bottom bottom",
               scrub: true,
+              onUpdate: updateActive,
             },
           });
 
-          const sectionTriggers = SECTION_IDS.map((id, idx) => {
-            const target = document.getElementById(id);
-            if (!target) return null;
-            return ScrollTrigger.create({
-              trigger: target,
-              start: "top 55%",
-              onEnter: () => setActiveIndex((prev) => Math.max(prev, idx)),
-              onLeaveBack: () =>
-                setActiveIndex((prev) => Math.min(prev, Math.max(0, idx - 1))),
-            });
-          }).filter(Boolean);
+          ScrollTrigger.addEventListener("refresh", updateActive);
+          window.addEventListener("scroll", updateActive, { passive: true });
+          updateActive();
+
+          // Lazy sections, images and fonts change the page height after
+          // mount. Re-measure whenever that happens so the scrub range and
+          // trigger positions never go stale.
+          let refreshTimer = 0;
+          const resizeObserver =
+            typeof ResizeObserver === "function"
+              ? new ResizeObserver(() => {
+                  window.clearTimeout(refreshTimer);
+                  refreshTimer = window.setTimeout(
+                    () => ScrollTrigger.refresh(),
+                    120,
+                  );
+                })
+              : null;
+          if (resizeObserver) resizeObserver.observe(document.body);
 
           return () => {
+            window.clearTimeout(refreshTimer);
+            if (resizeObserver) resizeObserver.disconnect();
+            window.removeEventListener("scroll", updateActive);
+            ScrollTrigger.removeEventListener("refresh", updateActive);
             scrubTween.kill();
-            sectionTriggers.forEach((t) => t.kill());
           };
         },
       );
