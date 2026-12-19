@@ -3,26 +3,29 @@
  * Moved verbatim out of products.js so that file only deals with pieces.
  * If you later want an admin editor for notes, move workshopNotes into
  * notes.json using the same pattern as products.json.
+ *
+ * All image paths are empty on purpose. Fill in each `src` / `image`
+ * when the real photos are ready.
  */
 
 export const editorialStyling = {
-  caption: "Editorial styling study — Agni jacket (from styling board)",
+  caption: "Editorial styling study (placeholder)",
   views: [
     {
       id: "portrait",
       label: "Portrait",
-      src: "/img/agni-editorial-portrait.webp",
+      src: "",
       width: 380,
       height: 472,
-      alt: "Editorial styling portrait wearing the black leather Agni jacket with flame-painted collar and red tinted glasses",
+      alt: "Placeholder 1",
     },
     {
       id: "back",
       label: "Back view",
-      src: "/img/agni-editorial-back.webp",
+      src: "",
       width: 314,
       height: 492,
-      alt: "Editorial rear view of the Agni painted leather jacket styled in dark studio lighting",
+      alt: "Placeholder 2",
     },
   ],
 };
@@ -32,84 +35,88 @@ export const processSteps = [
     step: "01",
     title: "Sketch",
     copy: "Chalk geometry and motif proportion are ruled directly onto paper templates before hide is touched.",
-    image: null,
-    caption: "01 Sketch — plain studio table photo pending",
-    alt: "Chalk grid and motif sketch ruled on kraft pattern paper beside leatherworking dividers",
+    image: "",
+    imgWidth: 320,
+    imgHeight: 414,
+    caption: "01 Sketch",
+    alt: "Placeholder 3",
   },
   {
     step: "02",
     title: "Cut",
     copy: "Full-grain buffalo or goat panels are cut by hand knife and skived cleanly along seam allowances.",
-    image: "/img/theyyam-shoulder.webp",
+    image: "",
     imgWidth: 258,
     imgHeight: 414,
-    caption: "02 Cut — stitched shoulder panel",
-    alt: "Close-up of ribbed mahogany leather shoulder panels and double-stitched seam allowances",
+    caption: "02 Cut",
+    alt: "Placeholder 4",
   },
   {
     step: "03",
     title: "Paint",
     copy: "Flexible acrylic leather pigment is laid in thin coats so brushwork bends with the hide without flaking.",
-    image: "/img/theyyam-pattern.webp",
+    image: "",
     imgWidth: 320,
     imgHeight: 414,
-    caption: "03 Paint — freehand brushwork",
-    alt: "Close-up of hand-painted crimson and cream brushwork over dark leather grain",
+    caption: "03 Paint",
+    alt: "Placeholder 5",
   },
   {
     step: "04",
     title: "Stud",
     copy: "Every hole is awl-punched by hand and chandi nickel or brass studs are peened down over an iron anvil.",
-    image: "/img/indra-collar.webp",
+    image: "",
     imgWidth: 326,
     imgHeight: 422,
-    caption: "04 Stud — hand-set hardware",
-    alt: "Close-up of metal pyramid and cone studs set along a quilted leather collar and shoulder",
+    caption: "04 Stud",
+    alt: "Placeholder 6",
   },
 ];
 
 export const workshopNotes = [
   {
-    id: "acrylic-over-hide",
+    id: "pigment-mixing",
     date: "Placeholder note · 01",
-    title: "Why thin acrylic coats hold better on moving leather",
+    title: "Mixing sindoor red and haldi yellow from a small palette",
     excerpt:
-      "Heavy single-pass paint cracks at the elbow. Four thin layers move with the grain.",
-    image: "/img/agni-chest.webp",
-    imgWidth: 242,
-    imgHeight: 498,
-    alt: "Close-up of hand-painted Devanagari lettering and metal zipper pull on grained black leather",
+      "Three base pigments and a jar of medium cover every colour on the bench, so repeat orders match.",
+    image: "",
+    imgWidth: 320,
+    imgHeight: 414,
+    alt: "Placeholder 7",
   },
   {
-    id: "crediting-motifs",
+    id: "hide-selection",
     date: "Placeholder note · 02",
-    title: "Naming Theyyam, Kolam, and Kalamkari cleanly",
+    title: "Choosing a hide: buffalo for jackets, goat for small goods",
     excerpt:
-      "Every motif cites the craft lineage it draws from, and sacred imagery never touches footwear.",
-    image: "/img/theyyam-face.webp",
-    imgWidth: 330,
+      "Buffalo holds heavy studding on a jacket body. Goat stays supple enough for card sleeves and pouches.",
+    image: "",
+    imgWidth: 320,
     imgHeight: 414,
-    alt: "Close-up of the painted Theyyam face motif and beaded border on dark mahogany hide",
+    alt: "Placeholder 8",
   },
   {
-    id: "stud-spacing",
+    id: "kolam-geometry",
     date: "Placeholder note · 03",
-    title: "Hand-punching stud spacing along a curved lapel",
+    title: "Ruling a Kolam grid before the first brush stroke",
     excerpt:
-      "Dividers set 18mm intervals so rivets sit square to the stitched edge without puckering hide.",
-    image: "/img/theyyam-collar.webp",
-    imgWidth: 274,
+      "Dots go down first in chalk, then a single unbroken line loops around them. Nothing is traced twice.",
+    image: "",
+    imgWidth: 320,
     imgHeight: 414,
-    alt: "Close-up of metal snap studs and collar zip hardware along curved mahogany leather",
+    alt: "Placeholder 9",
   },
   {
-    id: "burnished-edges",
+    id: "care-guide",
     date: "Placeholder note · 04",
-    title: "Beeswax edge burnishing on 4mm harness straps",
+    title: "Caring for painted leather between wears",
     excerpt:
-      "Raw strap edges are bevelled, damped, and slicked with wood until the fibres seal.",
-    image: null,
-    alt: "Wooden edge slicker resting beside a burnished dark bridle leather belt edge",
+      "Wipe with a dry cloth, keep it off radiators, and rest it on a wide hanger. Skip leather soap on painted panels.",
+    image: "",
+    imgWidth: 320,
+    imgHeight: 414,
+    alt: "Placeholder 10",
   },
 ];
 
@@ -132,5 +139,24 @@ export const craftCredentials = [
       "Hand-set chandi nickel or cast brass rivets on a full jacket (placeholder spec)",
     detail:
       "Set through 1.4mm buffalo hide or 4mm bridle leather with zero synthetic backing.",
+  },
+  {
+    marker: "[3]",
+    heading: "How the colour is sealed",
+    stat: 4,
+    unit: "coats",
+    label: "Thin pigment layers on every painted panel (placeholder spec)",
+    detail:
+      "Each coat is dried overnight and flexed by hand before the next one goes on.",
+  },
+  {
+    marker: "[4]",
+    heading: "How long a commission takes",
+    stat: 6,
+    unit: "weeks",
+    label:
+      "Typical turnaround from agreed design to delivery (placeholder estimate)",
+    detail:
+      "Made in a home studio in Bournemouth, one piece at a time, so the queue stays short.",
   },
 ];

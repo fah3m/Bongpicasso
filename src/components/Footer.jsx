@@ -3,6 +3,9 @@ import { EASE_ENTRANCE } from "../motionTokens";
 import { TeardropStrip } from "./Ornament";
 import { TextRollLink } from "./TextRollLink";
 
+const creditLinkClass =
+  "text-text border-b border-line pb-0.5 hover:border-text transition-colors";
+
 export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -48,7 +51,7 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
                   onClick={onOpenArchive}
                   className="text-muted"
                 >
-                  All pieces (20)
+                  All pieces
                 </TextRollLink>
               </li>
               <li>
@@ -64,40 +67,35 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
           </div>
 
           <div className="py-6 md:px-6 border-b md:border-b-0 md:border-r border-hairline">
-            <h3 className="font-display text-card text-text mb-3">
-              Studio (placeholder)
-            </h3>
+            <h3 className="font-display text-card text-text mb-3">Studio</h3>
             <address className="not-italic flex flex-col gap-1.5 font-sans text-small text-muted">
-              <span>14 Leather Lane, Studio 2 (placeholder address)</span>
-              <span>studio@sindoorandstuds.example</span>
-              <span>+91 00000 00000 (placeholder phone)</span>
+              <span>Home-based studio (Bournemouth, United Kingdom)</span>
+              <span>
+                Bournemouth, United Kingdom. No physical studio or public
+                visiting address.
+              </span>
+              <a
+                href="mailto:teambongpicasso@gmail.com"
+                className="hover:text-text transition-colors"
+              >
+                teambongpicasso@gmail.com
+              </a>
+              <a
+                href="tel:+447377892470"
+                className="hover:text-text transition-colors"
+              >
+                +44 7377892470
+              </a>
             </address>
           </div>
 
           <div className="py-6 md:pl-6 flex flex-col justify-between gap-6">
             <div>
-              <h3 className="font-display text-card text-text mb-3">
-                Socials (placeholder)
-              </h3>
-              <ul className="flex flex-col gap-2 font-sans text-small">
-                <li>
-                  <TextRollLink
-                    href="#stay-in-loop"
-                    onClick={(e) => onAnchorClick(e, "#stay-in-loop")}
-                    className="text-muted"
-                  >
-                    Instagram (placeholder)
-                  </TextRollLink>
-                </li>
-                <li>
-                  <TextRollLink
-                    href="#stay-in-loop"
-                    onClick={(e) => onAnchorClick(e, "#stay-in-loop")}
-                    className="text-muted"
-                  >
-                    YouTube bench notes (placeholder)
-                  </TextRollLink>
-                </li>
+              <h3 className="font-display text-card text-text mb-3">Socials</h3>
+              <ul className="flex flex-col gap-2 font-sans text-small text-muted">
+                <li>Instagram: Bong Picasso</li>
+                <li>Instagram: Bong Picasso Studios</li>
+                <li>YouTube: not available currently</li>
               </ul>
             </div>
 
@@ -124,9 +122,26 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
           >
             BongPicasso Studios
           </motion.p>
+
           <p className="mt-3 font-sans text-small text-muted">
-            Placeholder brand name. Traditional Indian craft motifs credited to
-            Theyyam, Kolam, and Kalamkari lineages.
+            Made by{" "}
+            <a
+              href="https://github.com/fah3m"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={creditLinkClass}
+            >
+              Fahim
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://github.com/enukelp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={creditLinkClass}
+            >
+              Anukalp
+            </a>
           </p>
         </div>
       </div>
