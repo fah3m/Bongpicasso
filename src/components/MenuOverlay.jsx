@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { EASE_ENTRANCE, EASE_WIPE } from "../motionTokens";
 import { Button } from "./Button";
+import { useCart } from "./CartContext";
 
 const MENU_ITEMS = [
   { marker: "[A]", label: "Home", href: "#top" },
@@ -21,6 +22,7 @@ export function MenuOverlay({
   const shouldReduceMotion = useReducedMotion();
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const { count, open: openCart } = useCart();
 
   useEffect(() => {
     if (!open) return undefined;
@@ -88,7 +90,7 @@ export function MenuOverlay({
       <div className="mx-auto max-w-site px-5 md:px-10 py-5 flex flex-col min-h-full justify-between gap-10">
         <div className="flex items-center justify-between border-b border-hairline pb-4">
           <span className="font-display text-[1.45rem] text-text">
-            Sindoor &amp; Studs
+            BongPicasso Studios
           </span>
           <button
             ref={closeBtnRef}
@@ -148,15 +150,32 @@ export function MenuOverlay({
           <p className="font-sans text-small text-muted">
             One-of-one hand-painted leather pieces.
           </p>
-          <Button
-            variant="outline"
-            onClick={() => {
-              onClose();
-              onOpenArchive();
-            }}
-          >
-            Open 20-piece archive view
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="/admin"
+              className="border border-hairline px-3.5 py-1.5 text-small font-sans font-semibold text-muted hover:border-accent hover:text-accent transition-colors duration-200"
+            >
+              Admin panel
+            </a>
+            <Button
+              variant="outline"
+              onClick={() => {
+                onClose();
+                openCart();
+              }}
+            >
+              Cart ({count})
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                onClose();
+                onOpenArchive();
+              }}
+            >
+              Open 20-piece archive view
+            </Button>
+          </div>
         </div>
       </div>
     </motion.div>

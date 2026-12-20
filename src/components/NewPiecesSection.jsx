@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { featuredPieces, pieceCount } from "../data/products";
 import { EASE_WIPE } from "../motionTokens";
 import { Button } from "./Button";
+import { useCart } from "./CartContext";
 import { Placeholder } from "./Placeholder";
 import { ProductCard } from "./ProductCard";
 import { SplitMaskHeading } from "./SplitMaskHeading";
@@ -13,6 +14,7 @@ export default function NewPiecesSection({ onOpenArchive }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [pieceViewIdx, setPieceViewIdx] = useState(0);
   const shouldReduceMotion = useReducedMotion();
+  const { addItem, has, open } = useCart();
 
   const activePiece = featuredPieces[activeIndex] || featuredPieces[0];
   const activePieceView = activePiece
@@ -26,6 +28,8 @@ export default function NewPiecesSection({ onOpenArchive }) {
           }
         : null)
     : null;
+
+  const activeInCart = activePiece ? has(activePiece.id) : false;
 
   if (!activePiece) {
     return (
@@ -109,6 +113,7 @@ export default function NewPiecesSection({ onOpenArchive }) {
             <ul className="md:col-span-7 border-t border-hairline divide-y divide-hairline">
               {featuredPieces.map((piece, idx) => {
                 const isSelected = idx === activeIndex;
+                const inCart = has(piece.id);
                 return (
                   <li key={piece.id}>
                     <button
@@ -124,8 +129,14 @@ export default function NewPiecesSection({ onOpenArchive }) {
                       onClick={() => {
                         setActiveIndex(idx);
                         setPieceViewIdx(0);
+                        if (!piece.isSold) addItem(piece);
                       }}
                       aria-current={isSelected ? "true" : undefined}
+                      aria-label={
+                        piece.isSold
+                          ? `${piece.name}, sold`
+                          : `${piece.name}, ${piece.price}. Add to cart`
+                      }
                       className="group w-full text-left py-6 flex items-baseline justify-between gap-4 cursor-pointer"
                     >
                       <div className="flex items-baseline gap-4 min-w-0">
@@ -157,14 +168,11 @@ export default function NewPiecesSection({ onOpenArchive }) {
                           {piece.price}
                         </span>
                         <span
-                          aria-hidden="true"
-                          className={`font-sans text-body transition-transform duration-200 ${
-                            isSelected
-                              ? "translate-x-1 text-accent"
-                              : "text-muted group-hover:translate-x-1"
+                          className={`font-sans text-small transition-colors duration-200 ${
+                            isSelected ? "text-accent" : "text-muted"
                           }`}
                         >
-                          →
+                          {piece.isSold ? "Sold" : inCart ? "In cart" : "+ Add"}
                         </span>
                       </div>
                     </button>
@@ -234,11 +242,25 @@ export default function NewPiecesSection({ onOpenArchive }) {
               >
                 {activePiece.summary}
               </motion.p>
+
+              {!activePiece.isSold && (
+                <button
+                  type="button"
+                  onClick={() => (activeInCart ? open() : addItem(activePiece))}
+                  className={`mt-5 w-full py-3 font-sans font-semibold text-small cursor-pointer ${
+                    activeInCart
+                      ? "border border-accent text-accent bg-transparent"
+                      : "bg-accent text-on-accent"
+                  }`}
+                >
+                  {activeInCart ? "In cart · View cart" : "Add to cart"}
+                </button>
+              )}
             </div>
           </div>
         )}
 
-        {/* Animated Grid view (desktop when toggled) + always stacked cards on touch/small screens */}
+        {/* Grid view (desktop when toggled) + stacked cards on small screens */}
         <div
           className={
             viewMode === "grid"

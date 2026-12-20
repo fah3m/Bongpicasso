@@ -5,50 +5,56 @@ import {
   useEffect,
   useRef,
   useState,
-} from 'react';
-import { flushSync } from 'react-dom';
-import { MotionConfig } from 'motion/react';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Preloader } from './components/Preloader';
-import { StitchLine } from './components/StitchLine';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { MarqueeBand } from './components/MarqueeBand';
-import { MadeByHand } from './components/MadeByHand';
-import { RouteTransition } from './components/RouteTransition';
+} from "react";
+import { flushSync } from "react-dom";
+import { MotionConfig } from "motion/react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Preloader } from "./components/Preloader";
+import { StitchLine } from "./components/StitchLine";
+import { Header } from "./components/Header";
+import { Hero } from "./components/Hero";
+import { MarqueeBand } from "./components/MarqueeBand";
+import { MadeByHand } from "./components/MadeByHand";
+import { RouteTransition } from "./components/RouteTransition";
+import { CartProvider } from "./components/CartContext";
+import CartDrawer, { CartFab } from "./components/CartDrawer";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const MenuOverlay = lazy(() =>
-  import('./components/MenuOverlay').then((m) => ({ default: m.MenuOverlay }))
+  import("./components/MenuOverlay").then((m) => ({ default: m.MenuOverlay })),
 );
-const ProcessSection = lazy(() => import('./components/ProcessSection'));
-const NewPiecesSection = lazy(() => import('./components/NewPiecesSection'));
-const NotesSection = lazy(() => import('./components/NotesSection'));
-const CredentialsSection = lazy(() => import('./components/CredentialsSection'));
-const CommissionBand = lazy(() => import('./components/CommissionBand'));
-const StayInLoop = lazy(() => import('./components/StayInLoop'));
-const Footer = lazy(() => import('./components/Footer'));
-const PiecesArchivePage = lazy(() => import('./components/PiecesArchivePage'));
+const ProcessSection = lazy(() => import("./components/ProcessSection"));
+const NewPiecesSection = lazy(() => import("./components/NewPiecesSection"));
+const NotesSection = lazy(() => import("./components/NotesSection"));
+const CredentialsSection = lazy(
+  () => import("./components/CredentialsSection"),
+);
+const CommissionBand = lazy(() => import("./components/CommissionBand"));
+const StayInLoop = lazy(() => import("./components/StayInLoop"));
+const Footer = lazy(() => import("./components/Footer"));
+const PiecesArchivePage = lazy(() => import("./components/PiecesArchivePage"));
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
-    if (typeof document === 'undefined') return 'dark';
-    return document.documentElement.getAttribute('data-theme') || 'dark';
+    if (typeof document === "undefined") return "dark";
+    return document.documentElement.getAttribute("data-theme") || "dark";
   });
 
-  const [route, setRoute] = useState('home');
+  const [route, setRoute] = useState("home");
   const [routeTransitioning, setRouteTransitioning] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [themeFallbackWipe, setThemeFallbackWipe] = useState(false);
 
   const [curtainDone, setCurtainDone] = useState(() => {
-    if (typeof window === 'undefined') return true;
+    if (typeof window === "undefined") return true;
     try {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const played = sessionStorage.getItem('ss-preloader-played') === '1';
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const played = sessionStorage.getItem("ss-preloader-played") === "1";
       return reduced || played;
     } catch {
       return true;
@@ -59,9 +65,9 @@ export default function App() {
   const menuButtonRef = useRef(null);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute("data-theme", theme);
     try {
-      localStorage.setItem('ss-theme', theme);
+      localStorage.setItem("ss-theme", theme);
     } catch {
       // Storage unavailable.
     }
@@ -70,8 +76,8 @@ export default function App() {
   // Single shared ticker driving Lenis & ScrollTrigger
   useEffect(() => {
     const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced) {
       return undefined;
@@ -85,7 +91,7 @@ export default function App() {
     lenisRef.current = lenis;
 
     const handleLenisScroll = () => ScrollTrigger.update();
-    lenis.on('scroll', handleLenisScroll);
+    lenis.on("scroll", handleLenisScroll);
 
     const tick = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -101,13 +107,13 @@ export default function App() {
     const handleLoad = () => {
       if (!cancelled) ScrollTrigger.refresh();
     };
-    window.addEventListener('load', handleLoad);
+    window.addEventListener("load", handleLoad);
 
     return () => {
       cancelled = true;
-      window.removeEventListener('load', handleLoad);
+      window.removeEventListener("load", handleLoad);
       gsap.ticker.remove(tick);
-      lenis.off('scroll', handleLenisScroll);
+      lenis.off("scroll", handleLenisScroll);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -115,7 +121,7 @@ export default function App() {
 
   // Refresh ScrollTrigger when returning to home route after lazy sections render
   useEffect(() => {
-    if (route === 'home') {
+    if (route === "home") {
       const id = window.setTimeout(() => ScrollTrigger.refresh(), 160);
       return () => window.clearTimeout(id);
     }
@@ -123,15 +129,15 @@ export default function App() {
   }, [route]);
 
   const handleToggleTheme = useCallback(() => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    const nextTheme = theme === "dark" ? "light" : "dark";
     const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!prefersReduced && typeof document.startViewTransition === 'function') {
+    if (!prefersReduced && typeof document.startViewTransition === "function") {
       document.startViewTransition(() => {
         flushSync(() => {
-          document.documentElement.setAttribute('data-theme', nextTheme);
+          document.documentElement.setAttribute("data-theme", nextTheme);
           setTheme(nextTheme);
         });
       });
@@ -154,7 +160,7 @@ export default function App() {
 
   const scrollToHref = useCallback(
     (e, href) => {
-      if (!href || !href.startsWith('#')) return;
+      if (!href || !href.startsWith("#")) return;
       if (e) e.preventDefault();
 
       const performScroll = () => {
@@ -163,18 +169,18 @@ export default function App() {
         if (lenisRef.current) {
           lenisRef.current.scrollTo(target, { offset: -64 });
         } else {
-          target.scrollIntoView({ behavior: 'auto' });
+          target.scrollIntoView({ behavior: "auto" });
         }
       };
 
-      if (route !== 'home') {
-        setRoute('home');
+      if (route !== "home") {
+        setRoute("home");
         window.setTimeout(performScroll, 120);
       } else {
         performScroll();
       }
     },
-    [route]
+    [route],
   );
 
   const handleBackToTop = useCallback(() => {
@@ -187,8 +193,8 @@ export default function App() {
 
   const switchRoute = useCallback((nextRoute) => {
     const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced) {
       setRoute(nextRoute);
@@ -213,95 +219,104 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[90] focus:bg-accent focus:text-on-accent focus:px-4 focus:py-2 focus:font-sans focus:text-small"
-      >
-        Skip to content
-      </a>
+      <CartProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[90] focus:bg-accent focus:text-on-accent focus:px-4 focus:py-2 focus:font-sans focus:text-small"
+        >
+          Skip to content
+        </a>
 
-      <Preloader onDone={() => setCurtainDone(true)} />
-      <RouteTransition active={routeTransitioning} />
+        <Preloader onDone={() => setCurtainDone(true)} />
+        <RouteTransition active={routeTransitioning} />
 
-      {themeFallbackWipe && (
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 z-[85] pointer-events-none bg-surface"
-        />
-      )}
-
-      <div className="min-h-screen flex flex-col bg-page text-text">
-        <Header
-          theme={theme}
-          onToggleTheme={handleToggleTheme}
-          onOpenMenu={() => setMenuOpen(true)}
-          onCommissionClick={(e) => scrollToHref(e, '#commission')}
-          onHomeClick={(e) => {
-            if (route !== 'home') {
-              e.preventDefault();
-              switchRoute('home');
-            } else {
-              scrollToHref(e, '#top');
-            }
-          }}
-          menuButtonRef={menuButtonRef}
-        />
-
-        {menuOpen && (
-          <Suspense fallback={null}>
-            <MenuOverlay
-              open={menuOpen}
-              onClose={() => setMenuOpen(false)}
-              onNavigate={scrollToHref}
-              onOpenArchive={() => switchRoute('archive')}
-              returnFocusRef={menuButtonRef}
-            />
-          </Suspense>
+        {themeFallbackWipe && (
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 z-[85] pointer-events-none bg-surface"
+          />
         )}
 
-        {route === 'home' ? (
-          <>
-            <StitchLine disabled={route !== 'home'} />
+        <div className="min-h-screen flex flex-col bg-page text-text">
+          <Header
+            theme={theme}
+            onToggleTheme={handleToggleTheme}
+            onOpenMenu={() => setMenuOpen(true)}
+            onCommissionClick={(e) => scrollToHref(e, "#commission")}
+            onHomeClick={(e) => {
+              if (route !== "home") {
+                e.preventDefault();
+                switchRoute("home");
+              } else {
+                scrollToHref(e, "#top");
+              }
+            }}
+            menuButtonRef={menuButtonRef}
+          />
 
-            <main id="main-content" className="relative z-10 flex-1 bg-page">
-              <Hero curtainDone={curtainDone} onAnchorClick={scrollToHref} />
-              <MarqueeBand />
-              <MadeByHand onAnchorClick={scrollToHref} />
-
-              <Suspense
-                fallback={<div className="py-20 bg-page" aria-hidden="true" />}
-              >
-                <ProcessSection />
-                <NewPiecesSection onOpenArchive={() => switchRoute('archive')} />
-                <NotesSection />
-                <CredentialsSection />
-                <CommissionBand />
-                <StayInLoop />
-              </Suspense>
-            </main>
-
+          {menuOpen && (
             <Suspense fallback={null}>
-              <Footer
-                onAnchorClick={scrollToHref}
-                onBackToTop={handleBackToTop}
-                onOpenArchive={() => switchRoute('archive')}
+              <MenuOverlay
+                open={menuOpen}
+                onClose={() => setMenuOpen(false)}
+                onNavigate={scrollToHref}
+                onOpenArchive={() => switchRoute("archive")}
+                returnFocusRef={menuButtonRef}
               />
             </Suspense>
-          </>
-        ) : (
-          <main id="main-content" className="relative z-10 flex-1 bg-page">
-            <Suspense
-              fallback={
-                <div className="min-h-screen pt-28 px-5 md:px-10 text-muted">
-                  Loading archive...
-                </div>
-              }
-            >
-              <PiecesArchivePage onBackHome={() => switchRoute('home')} />
-            </Suspense>
-          </main>
-        )}
-      </div>
+          )}
+
+          {route === "home" ? (
+            <>
+              <StitchLine disabled={route !== "home"} />
+
+              <main id="main-content" className="relative z-10 flex-1 bg-page">
+                <Hero curtainDone={curtainDone} onAnchorClick={scrollToHref} />
+                <MarqueeBand />
+                <MadeByHand onAnchorClick={scrollToHref} />
+
+                <Suspense
+                  fallback={
+                    <div className="py-20 bg-page" aria-hidden="true" />
+                  }
+                >
+                  <ProcessSection />
+                  <NewPiecesSection
+                    onOpenArchive={() => switchRoute("archive")}
+                  />
+                  <NotesSection />
+                  <CredentialsSection />
+                  <CommissionBand />
+                  <StayInLoop />
+                </Suspense>
+              </main>
+
+              <Suspense fallback={null}>
+                <Footer
+                  onAnchorClick={scrollToHref}
+                  onBackToTop={handleBackToTop}
+                  onOpenArchive={() => switchRoute("archive")}
+                />
+              </Suspense>
+            </>
+          ) : (
+            <main id="main-content" className="relative z-10 flex-1 bg-page">
+              <Suspense
+                fallback={
+                  <div className="min-h-screen pt-28 px-5 md:px-10 text-muted">
+                    Loading archive...
+                  </div>
+                }
+              >
+                <PiecesArchivePage onBackHome={() => switchRoute("home")} />
+              </Suspense>
+            </main>
+          )}
+        </div>
+
+        <CartFab />
+        <CartDrawer />
+      </CartProvider>
     </MotionConfig>
   );
 }

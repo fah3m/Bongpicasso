@@ -2,11 +2,14 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { StuddedFrame } from "./StuddedFrame";
 import { Placeholder } from "./Placeholder";
+import { useCart } from "./CartContext";
 import { EASE_WIPE } from "../motionTokens";
 
 export function ProductCard({ product, layout = false }) {
   const [active, setActive] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const { addItem, has, open } = useCart();
+  const inCart = has(product.id);
 
   return (
     <motion.article
@@ -73,6 +76,20 @@ export function ProductCard({ product, layout = false }) {
         <p className="font-display text-[1.2rem] text-text pt-0.5">
           {product.price}
         </p>
+
+        {!product.isSold && (
+          <button
+            type="button"
+            onClick={() => (inCart ? open() : addItem(product))}
+            className={`mt-1 px-4 py-2 font-sans text-small font-semibold cursor-pointer transition-colors duration-200 ${
+              inCart
+                ? "border border-accent text-accent bg-transparent"
+                : "bg-accent text-on-accent"
+            }`}
+          >
+            {inCart ? "In cart · View" : "Add to cart"}
+          </button>
+        )}
       </div>
     </motion.article>
   );
