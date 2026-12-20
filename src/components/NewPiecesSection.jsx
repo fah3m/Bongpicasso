@@ -9,6 +9,120 @@ import { ProductCard } from "./ProductCard";
 import { SplitMaskHeading } from "./SplitMaskHeading";
 import { StuddedFrame } from "./StuddedFrame";
 
+function resolveView(piece, idx) {
+  if (!piece) return null;
+  return (
+    piece.views?.[idx] ||
+    (piece.image
+      ? {
+          id: "default",
+          src: piece.image,
+          width: piece.imgWidth,
+          height: piece.imgHeight,
+        }
+      : null)
+  );
+}
+
+function MobilePiece({ piece }) {
+  const [viewIdx, setViewIdx] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
+  const { addItem, has, open } = useCart();
+  const view = resolveView(piece, viewIdx);
+  const inCart = has(piece.id);
+
+  return (
+    <article>
+      <StuddedFrame size="lg" hovered={false}>
+        <motion.div
+          key={`${piece.id}-${view?.id || "placeholder"}`}
+          initial={
+            shouldReduceMotion
+              ? { clipPath: "inset(0 0% 0 0)" }
+              : { clipPath: "inset(0 100% 0 0)" }
+          }
+          animate={{ clipPath: "inset(0 0% 0 0)" }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.4,
+            ease: EASE_WIPE,
+          }}
+          className="will-change-[clip-path]"
+        >
+          <Placeholder
+            src={view?.src || null}
+            alt={piece.alt}
+            imgWidth={view?.width}
+            imgHeight={view?.height}
+            objectPosition="object-top"
+            caption={`${piece.name} — photograph pending`}
+            spiralSize={46}
+          />
+        </motion.div>
+      </StuddedFrame>
+
+      {piece.views && piece.views.length > 1 && (
+        <div
+          role="group"
+          aria-label={`${piece.name} views`}
+          className="pt-3 flex flex-wrap gap-2"
+        >
+          {piece.views.map((v, vIdx) => (
+            <button
+              key={v.id}
+              type="button"
+              onClick={() => setViewIdx(vIdx)}
+              aria-pressed={viewIdx === vIdx}
+              className={`px-3 py-1.5 font-sans text-small border cursor-pointer transition-colors duration-150 ${
+                viewIdx === vIdx
+                  ? "bg-accent text-on-accent border-accent font-semibold"
+                  : "bg-transparent text-muted border-hairline"
+              }`}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="pt-4 flex items-baseline justify-between gap-4">
+        <div className="min-w-0">
+          <h3 className="font-display text-card text-text leading-tight">
+            {piece.name}
+          </h3>
+          <p className="font-sans text-small text-muted mt-1">
+            {piece.material}
+          </p>
+        </div>
+        <span className="font-display text-card text-text shrink-0">
+          {piece.price}
+        </span>
+      </div>
+
+      {piece.summary && (
+        <p className="pt-3 font-sans text-small text-muted">{piece.summary}</p>
+      )}
+
+      {piece.isSold ? (
+        <p className="mt-4 font-sans font-semibold text-small text-muted">
+          Sold
+        </p>
+      ) : (
+        <button
+          type="button"
+          onClick={() => (inCart ? open() : addItem(piece))}
+          className={`mt-4 w-full py-3 font-sans font-semibold text-small cursor-pointer ${
+            inCart
+              ? "border border-accent text-accent bg-transparent"
+              : "bg-accent text-on-accent"
+          }`}
+        >
+          {inCart ? "In cart · View cart" : "Add to cart"}
+        </button>
+      )}
+    </article>
+  );
+}
+
 export default function NewPiecesSection({ onOpenArchive }) {
   const [viewMode, setViewMode] = useState("list");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -17,17 +131,7 @@ export default function NewPiecesSection({ onOpenArchive }) {
   const { addItem, has, open } = useCart();
 
   const activePiece = featuredPieces[activeIndex] || featuredPieces[0];
-  const activePieceView = activePiece
-    ? activePiece.views?.[pieceViewIdx] ||
-      (activePiece.image
-        ? {
-            id: "default",
-            src: activePiece.image,
-            width: activePiece.imgWidth,
-            height: activePiece.imgHeight,
-          }
-        : null)
-    : null;
+  const activePieceView = resolveView(activePiece, pieceViewIdx);
 
   const activeInCart = activePiece ? has(activePiece.id) : false;
 
@@ -260,16 +364,19 @@ export default function NewPiecesSection({ onOpenArchive }) {
           </div>
         )}
 
-        {/* Grid view (desktop when toggled) + stacked cards on small screens */}
-        <div
-          className={
-            viewMode === "grid"
-              ? "grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-12"
-              : "grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-12 md:hidden"
-          }
-        >
+        {/* Desktop grid view */}
+        {viewMode === "grid" && (
+          <div className="hidden md:grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-12">
+            {featuredPieces.map((piece) => (
+              <ProductCard key={piece.id} product={piece} layout />
+            ))}
+          </div>
+        )}
+
+        {/* Mobile: stacked cards with view switcher */}
+        <div className="md:hidden flex flex-col gap-14">
           {featuredPieces.map((piece) => (
-            <ProductCard key={piece.id} product={piece} layout />
+            <MobilePiece key={piece.id} piece={piece} />
           ))}
         </div>
 

@@ -1,27 +1,27 @@
-import { useState } from 'react';
-import { SplitMaskHeading } from './SplitMaskHeading';
+import { useState } from "react";
+import { SplitMaskHeading } from "./SplitMaskHeading";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function StayInLoop() {
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState({ type: 'idle', message: '' });
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState({ type: "idle", message: "" });
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const trimmed = email.trim();
     if (!EMAIL_RE.test(trimmed)) {
       setStatus({
-        type: 'error',
-        message: 'Enter a valid email address before submitting.',
+        type: "error",
+        message: "Enter a valid email address before submitting.",
       });
       return;
     }
     setStatus({
-      type: 'success',
-      message: `Recorded locally for ${trimmed} (placeholder: no network dispatch wired yet).`,
+      type: "success",
+      message: `Recorded locally for ${trimmed} (for admin: no network dispatch wired yet).`,
     });
-    setEmail('');
+    setEmail("");
   };
 
   return (
@@ -64,12 +64,12 @@ export default function StayInLoop() {
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
-                if (status.type !== 'idle') {
-                  setStatus({ type: 'idle', message: '' });
+                if (status.type !== "idle") {
+                  setStatus({ type: "idle", message: "" });
                 }
               }}
               placeholder="name@example.com"
-              aria-invalid={status.type === 'error' ? 'true' : undefined}
+              aria-invalid={status.type === "error" ? "true" : undefined}
               aria-describedby="newsletter-note newsletter-status"
               className="flex-1 min-w-0 bg-transparent px-4 py-3 font-sans text-body text-text placeholder:text-muted focus-visible:outline-none"
             />
@@ -92,7 +92,7 @@ export default function StayInLoop() {
             role="status"
             aria-live="polite"
             className={`font-sans text-small min-h-[1.4em] ${
-              status.type === 'error' ? 'text-accent' : 'text-text'
+              status.type === "error" ? "text-accent" : "text-text"
             }`}
           >
             {status.message}

@@ -3,8 +3,14 @@ import { EASE_ENTRANCE } from "../motionTokens";
 import { TeardropStrip } from "./Ornament";
 import { TextRollLink } from "./TextRollLink";
 
+const INSTAGRAM_MAIN = "https://www.instagram.com/REPLACE_BONGPICASSO/";
+const INSTAGRAM_STUDIOS =
+  "https://www.instagram.com/REPLACE_BONGPICASSO_STUDIOS/";
+
 const creditLinkClass =
   "text-text border-b border-line pb-0.5 hover:border-text transition-colors";
+
+const socialLinkClass = "hover:text-text transition-colors";
 
 export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
   const shouldReduceMotion = useReducedMotion();
@@ -93,9 +99,26 @@ export default function Footer({ onAnchorClick, onBackToTop, onOpenArchive }) {
             <div>
               <h3 className="font-display text-card text-text mb-3">Socials</h3>
               <ul className="flex flex-col gap-2 font-sans text-small text-muted">
-                <li>Instagram: Bong Picasso</li>
-                <li>Instagram: Bong Picasso Studios</li>
-                <li>YouTube: not available currently</li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/bongpicasso/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={socialLinkClass}
+                  >
+                    Instagram: Bong Picasso
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/bongpicasso.studios"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={socialLinkClass}
+                  >
+                    Instagram: Bong Picasso Studios
+                  </a>
+                </li>
               </ul>
             </div>
 
