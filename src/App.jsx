@@ -280,10 +280,10 @@ export default function App() {
                     <div className="py-20 bg-page" aria-hidden="true" />
                   }
                 >
-                  <ProcessSection />
                   <NewPiecesSection
                     onOpenArchive={() => switchRoute("archive")}
                   />
+                  <ProcessSection />
                   <NotesSection />
                   <CredentialsSection />
                   <CommissionBand />
