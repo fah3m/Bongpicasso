@@ -75,25 +75,6 @@
     ]
   },
   {
-    "id": "kalamkari-vest",
-    "name": "Kalamkari vine waistcoat",
-    "category": "Jackets",
-    "price": 42000,
-    "status": "placeholder",
-    "featured": true,
-    "material": "Matte split cowhide, Srikalahasti-style hand-drawn floral vine in ochre and sindoor, steel rim studs.",
-    "summary": "Sleeveless cowhide vest bordered with hand-drawn botanical scrollwork and steel studs.",
-    "images": [
-      {
-        "src": "/images/products/kalamkari-vest-1797757499290-1-608b740d.jpg",
-        "alt": "Kalamkari vine waistcoat photo 1",
-        "label": "front",
-        "width": 410,
-        "height": 642
-      }
-    ]
-  },
-  {
     "id": "spiral-cuff-pair",
     "name": "Double-wrap spiral cuff",
     "category": "Cuffs & belts",
