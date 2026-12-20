@@ -61,7 +61,9 @@ export function normalizeProducts(list) {
   return list
     .filter((p) => p.status !== 'hidden')
     .map((p, i) => {
-      const images = p.images ?? [];
+      const images = (Array.isArray(p.images) ? p.images : []).filter(
+        (im) => im && typeof im.src === 'string' && im.src.trim() !== ''
+      );
       const cover = images[0];
       const isPlaceholder = p.status === 'placeholder';
 

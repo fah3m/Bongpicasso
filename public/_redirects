@@ -1,0 +1,3 @@
+# Rewrite any /admin/* subpath to the standalone admin entry page.
+# /admin itself is served directly from dist/admin.html by Cloudflare Pages.
+/admin/*  /admin.html  200
