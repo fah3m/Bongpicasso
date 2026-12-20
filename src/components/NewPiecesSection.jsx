@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { getWhatsAppEnquiryUrl } from "../config";
 import { featuredPieces, pieceCount } from "../data/products";
 import { EASE_WIPE } from "../motionTokens";
 import { Button } from "./Button";
@@ -111,8 +112,10 @@ export default function NewPiecesSection({ onOpenArchive }) {
                 const isSelected = idx === activeIndex;
                 return (
                   <li key={piece.id}>
-                    <button
-                      type="button"
+                    <a
+                      href={getWhatsAppEnquiryUrl(piece)}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       onMouseEnter={() => {
                         setActiveIndex(idx);
                         setPieceViewIdx(0);
@@ -167,7 +170,7 @@ export default function NewPiecesSection({ onOpenArchive }) {
                           →
                         </span>
                       </div>
-                    </button>
+                    </a>
                   </li>
                 );
               })}

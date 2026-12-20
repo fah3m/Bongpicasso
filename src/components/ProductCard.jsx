@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { getWhatsAppEnquiryUrl } from "../config";
 import { StuddedFrame } from "./StuddedFrame";
 import { Placeholder } from "./Placeholder";
 import { EASE_WIPE } from "../motionTokens";
@@ -7,6 +8,7 @@ import { EASE_WIPE } from "../motionTokens";
 export function ProductCard({ product, layout = false }) {
   const [active, setActive] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const whatsappUrl = getWhatsAppEnquiryUrl(product);
 
   return (
     <motion.article
@@ -23,23 +25,31 @@ export function ProductCard({ product, layout = false }) {
       }}
     >
       <StuddedFrame size="sm" hovered={active}>
-        <motion.div
-          animate={{
-            scale: active && !shouldReduceMotion ? 1.04 : 1,
-          }}
-          transition={{ duration: 0.2, ease: EASE_WIPE }}
-          className="will-change-transform"
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Enquire about ${product.name} on WhatsApp`}
+          className="block"
         >
-          <Placeholder
-            src={product.image}
-            alt={product.alt}
-            imgWidth={product.imgWidth}
-            imgHeight={product.imgHeight}
-            objectPosition="object-top"
-            caption={`${product.name} — photo pending`}
-            spiralSize={38}
-          />
-        </motion.div>
+          <motion.div
+            animate={{
+              scale: active && !shouldReduceMotion ? 1.04 : 1,
+            }}
+            transition={{ duration: 0.2, ease: EASE_WIPE }}
+            className="will-change-transform"
+          >
+            <Placeholder
+              src={product.image}
+              alt={product.alt}
+              imgWidth={product.imgWidth}
+              imgHeight={product.imgHeight}
+              objectPosition="object-top"
+              caption={`${product.name} — photo pending`}
+              spiralSize={38}
+            />
+          </motion.div>
+        </a>
       </StuddedFrame>
 
       <div className="pt-4 flex flex-col items-start gap-2">
@@ -56,8 +66,9 @@ export function ProductCard({ product, layout = false }) {
 
         <h3 className="font-display text-card text-text">
           <a
-            href={`#piece-${product.id}`}
-            onClick={(e) => e.preventDefault()}
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`inline-block transition-colors duration-200 ${
               active ? "text-accent" : "text-text"
             }`}
