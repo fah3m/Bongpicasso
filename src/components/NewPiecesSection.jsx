@@ -15,16 +15,40 @@ export default function NewPiecesSection({ onOpenArchive }) {
   const shouldReduceMotion = useReducedMotion();
 
   const activePiece = featuredPieces[activeIndex] || featuredPieces[0];
-  const activePieceView =
-    activePiece.views?.[pieceViewIdx] ||
-    (activePiece.image
-      ? {
-          id: "default",
-          src: activePiece.image,
-          width: activePiece.imgWidth,
-          height: activePiece.imgHeight,
-        }
-      : null);
+  const activePieceView = activePiece
+    ? activePiece.views?.[pieceViewIdx] ||
+      (activePiece.image
+        ? {
+            id: "default",
+            src: activePiece.image,
+            width: activePiece.imgWidth,
+            height: activePiece.imgHeight,
+          }
+        : null)
+    : null;
+
+  if (!activePiece) {
+    return (
+      <section
+        id="pieces"
+        aria-labelledby="pieces-heading"
+        className="relative z-10 bg-page py-16 md:py-28 border-b border-hairline"
+      >
+        <div className="mx-auto max-w-site px-5 md:px-10">
+          <SplitMaskHeading
+            as="h2"
+            id="pieces-heading"
+            className="font-display text-section text-text mb-6"
+          >
+            New pieces
+          </SplitMaskHeading>
+          <Button variant="outline" onClick={onOpenArchive}>
+            See all pieces ({pieceCount})
+          </Button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
