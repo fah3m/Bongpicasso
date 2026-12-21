@@ -1,71 +1,85 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ConfirmDeleteModal } from './ConfirmDeleteModal.jsx';
-import { ProductFormModal } from './ProductFormModal.jsx';
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ConfirmDeleteModal } from "./ConfirmDeleteModal.jsx";
+import { ProductFormModal } from "./ProductFormModal.jsx";
+import { adminFetch as fetch, SaveBar } from "./batch.jsx";
 
-const API_BASE = '/api/admin/products';
-const LOGIN_URL = '/api/admin/login';
-const LOGOUT_URL = '/api/admin/logout';
-const PUBLISHED_TEXT = 'Published, the site updates in about 1–2 minutes.';
+const API_BASE = "/api/admin/products";
+const LOGIN_URL = "/api/admin/login";
+const LOGOUT_URL = "/api/admin/logout";
+const PUBLISHED_TEXT = "Published, the site updates in about 1–2 minutes.";
 
 const STATUS_META = {
-  live: { label: 'Available', badge: 'border-line text-text bg-raised' },
-  sold: { label: 'Sold', badge: 'border-accent text-accent bg-transparent' },
-  hidden: { label: 'Hidden', badge: 'border-hairline text-muted bg-transparent' },
-  placeholder: { label: 'Placeholder', badge: 'border-dashed border-line text-muted bg-transparent' },
+  live: { label: "Available", badge: "border-line text-text bg-raised" },
+  sold: { label: "Sold", badge: "border-accent text-accent bg-transparent" },
+  hidden: {
+    label: "Hidden",
+    badge: "border-hairline text-muted bg-transparent",
+  },
+  placeholder: {
+    label: "Placeholder",
+    badge: "border-dashed border-line text-muted bg-transparent",
+  },
 };
 
 function formatPrice(value) {
   const num = Number(value);
-  if (!Number.isFinite(num) || num <= 0) return 'Price on request';
-  return `₹${num.toLocaleString('en-IN')}`;
+  if (!Number.isFinite(num) || num <= 0) return "Price on request";
+  return `₹${num.toLocaleString("en-IN")}`;
 }
 
 function getCoverSrc(product) {
   if (!Array.isArray(product?.images)) return null;
-  const found = product.images.find((im) => typeof im?.src === 'string' && im.src.trim() !== '');
+  const found = product.images.find(
+    (im) => typeof im?.src === "string" && im.src.trim() !== "",
+  );
   return found ? found.src : null;
 }
 
 export default function AdminApp() {
   const [products, setProducts] = useState([]);
-  const [meta, setMeta] = useState({ repo: '', branch: '', productsPath: '', adminEmail: '' });
+  const [meta, setMeta] = useState({
+    repo: "",
+    branch: "",
+    productsPath: "",
+    adminEmail: "",
+  });
   const [loading, setLoading] = useState(true);
   const [needsLogin, setNeedsLogin] = useState(false);
-  const [loginPassword, setLoginPassword] = useState('');
+  const [loginPassword, setLoginPassword] = useState("");
   const [loginBusy, setLoginBusy] = useState(false);
-  const [loginError, setLoginError] = useState('');
-  const [loadError, setLoadError] = useState('');
+  const [loginError, setLoginError] = useState("");
+  const [loadError, setLoadError] = useState("");
 
   // Status banner: { kind: 'saving' | 'success' | 'error', text: string } | null
   const [banner, setBanner] = useState(null);
   const [busyId, setBusyId] = useState(null);
   const [savingForm, setSavingForm] = useState(false);
 
-  const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
 
   const [formState, setFormState] = useState(null); // { mode: 'create' | 'edit', product: object | null }
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   const loadProductsRequest = useCallback(async (signal) => {
     const res = await fetch(API_BASE, {
-      headers: { Accept: 'application/json' },
-      credentials: 'same-origin',
-      cache: 'no-store',
+      headers: { Accept: "application/json" },
+      credentials: "same-origin",
+      cache: "no-store",
       signal,
     });
     const data = await res.json().catch(() => ({}));
 
     if (res.status === 401) {
-      return { unauthorized: true, error: data.error || '' };
+      return { unauthorized: true, error: data.error || "" };
     }
 
     if (!res.ok) {
       throw new Error(
         data.error ||
           (res.status === 403
-            ? 'Your request is not authorized (HTTP 403).'
-            : `Failed to load products (HTTP ${res.status}).`)
+            ? "Your request is not authorized (HTTP 403)."
+            : `Failed to load products (HTTP ${res.status}).`),
       );
     }
 
@@ -73,17 +87,17 @@ export default function AdminApp() {
       unauthorized: false,
       products: Array.isArray(data.products) ? data.products : [],
       meta: {
-        repo: data.repo || '',
-        branch: data.branch || '',
-        productsPath: data.productsPath || 'src/data/products.json',
-        adminEmail: data.adminEmail || '',
+        repo: data.repo || "",
+        branch: data.branch || "",
+        productsPath: data.productsPath || "src/data/products.json",
+        adminEmail: data.adminEmail || "",
       },
     };
   }, []);
 
   const fetchProducts = useCallback(async () => {
     setLoading(true);
-    setLoadError('');
+    setLoadError("");
     try {
       const result = await loadProductsRequest();
       if (result.unauthorized) {
@@ -95,7 +109,7 @@ export default function AdminApp() {
       setProducts(result.products);
       setMeta(result.meta);
     } catch (err) {
-      setLoadError(err.message || 'Could not load products from the backend.');
+      setLoadError(err.message || "Could not load products from the backend.");
     } finally {
       setLoading(false);
     }
@@ -117,12 +131,14 @@ export default function AdminApp() {
         setNeedsLogin(false);
         setProducts(result.products);
         setMeta(result.meta);
-        setLoadError('');
+        setLoadError("");
         setLoading(false);
       })
       .catch((err) => {
-        if (!active || err?.name === 'AbortError') return;
-        setLoadError(err.message || 'Could not load products from the backend.');
+        if (!active || err?.name === "AbortError") return;
+        setLoadError(
+          err.message || "Could not load products from the backend.",
+        );
         setLoading(false);
       });
 
@@ -136,12 +152,15 @@ export default function AdminApp() {
     e.preventDefault();
     if (loginBusy) return;
     setLoginBusy(true);
-    setLoginError('');
+    setLoginError("");
     try {
       const res = await fetch(LOGIN_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        credentials: 'same-origin',
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        credentials: "same-origin",
         body: JSON.stringify({ password: loginPassword }),
       });
       const data = await res.json().catch(() => ({}));
@@ -149,12 +168,12 @@ export default function AdminApp() {
         setLoginError(data.error || `Sign in failed (HTTP ${res.status}).`);
         return;
       }
-      setLoginPassword('');
+      setLoginPassword("");
       setNeedsLogin(false);
       setBanner(null);
       await fetchProducts();
     } catch (err) {
-      setLoginError(err.message || 'Network error while signing in.');
+      setLoginError(err.message || "Network error while signing in.");
     } finally {
       setLoginBusy(false);
     }
@@ -163,15 +182,15 @@ export default function AdminApp() {
   const handleLogout = async () => {
     try {
       await fetch(LOGOUT_URL, {
-        method: 'POST',
-        credentials: 'same-origin',
+        method: "POST",
+        credentials: "same-origin",
       });
     } finally {
       setProducts([]);
       setFormState(null);
       setDeleteTarget(null);
       setBanner(null);
-      setLoginError('');
+      setLoginError("");
       setNeedsLogin(true);
     }
   };
@@ -181,22 +200,28 @@ export default function AdminApp() {
     setDeleteTarget(null);
     setBanner(null);
     setProducts([]);
-    setLoginError(message || 'Session expired. Please sign in again.');
+    setLoginError(message || "Session expired. Please sign in again.");
     setNeedsLogin(true);
   };
 
   const existingCategories = useMemo(() => {
-    const set = new Set(['Jackets', 'Cuffs & belts', 'Bags', 'Straps']);
+    const set = new Set(["Jackets", "Cuffs & belts", "Bags", "Straps"]);
     products.forEach((p) => {
-      if (p?.category && typeof p.category === 'string') set.add(p.category);
+      if (p?.category && typeof p.category === "string") set.add(p.category);
     });
     return Array.from(set);
   }, [products]);
 
   const counts = useMemo(() => {
-    const map = { all: products.length, live: 0, sold: 0, hidden: 0, placeholder: 0 };
+    const map = {
+      all: products.length,
+      live: 0,
+      sold: 0,
+      hidden: 0,
+      placeholder: 0,
+    };
     products.forEach((p) => {
-      const st = p?.status || 'live';
+      const st = p?.status || "live";
       if (map[st] !== undefined) map[st] += 1;
     });
     return map;
@@ -205,29 +230,38 @@ export default function AdminApp() {
   const filteredProducts = useMemo(() => {
     const q = search.trim().toLowerCase();
     return products.filter((p) => {
-      if (statusFilter !== 'all' && (p?.status || 'live') !== statusFilter) {
+      if (statusFilter !== "all" && (p?.status || "live") !== statusFilter) {
         return false;
       }
       if (!q) return true;
       return (
-        String(p?.name || '').toLowerCase().includes(q) ||
-        String(p?.id || '').toLowerCase().includes(q) ||
-        String(p?.category || '').toLowerCase().includes(q)
+        String(p?.name || "")
+          .toLowerCase()
+          .includes(q) ||
+        String(p?.id || "")
+          .toLowerCase()
+          .includes(q) ||
+        String(p?.category || "")
+          .toLowerCase()
+          .includes(q)
       );
     });
   }, [products, search, statusFilter]);
 
   const handleToggleSold = async (product) => {
     if (busyId || savingForm) return;
-    const nextStatus = product.status === 'sold' ? 'live' : 'sold';
+    const nextStatus = product.status === "sold" ? "live" : "sold";
 
     setBusyId(product.id);
-    setBanner({ kind: 'saving', text: 'Saving…' });
+    setBanner({ kind: "saving", text: "Saving…" });
     try {
       const res = await fetch(`${API_BASE}/${encodeURIComponent(product.id)}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        credentials: 'same-origin',
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        credentials: "same-origin",
         body: JSON.stringify({ status: nextStatus }),
       });
       const data = await res.json().catch(() => ({}));
@@ -236,41 +270,53 @@ export default function AdminApp() {
         return;
       }
       if (!res.ok) {
-        throw new Error(data.error || `Failed to update status (HTTP ${res.status}).`);
+        throw new Error(
+          data.error || `Failed to update status (HTTP ${res.status}).`,
+        );
       }
 
       if (Array.isArray(data.products)) {
         setProducts(data.products);
       } else {
         setProducts((prev) =>
-          prev.map((p) => (p.id === product.id ? { ...p, status: nextStatus } : p))
+          prev.map((p) =>
+            p.id === product.id ? { ...p, status: nextStatus } : p,
+          ),
         );
       }
 
       setBanner({
-        kind: 'success',
+        kind: "success",
         text: data.message || PUBLISHED_TEXT,
       });
     } catch (err) {
-      setBanner({ kind: 'error', text: err.message || 'Could not update product status.' });
+      setBanner({
+        kind: "error",
+        text: err.message || "Could not update product status.",
+      });
     } finally {
       setBusyId(null);
     }
   };
 
   const handleFormSubmit = async (payload) => {
-    const isCreate = formState?.mode === 'create';
+    const isCreate = formState?.mode === "create";
     const targetId = formState?.product?.id;
 
     setSavingForm(true);
-    setBanner({ kind: 'saving', text: 'Saving…' });
+    setBanner({ kind: "saving", text: "Saving…" });
 
     try {
-      const url = isCreate ? API_BASE : `${API_BASE}/${encodeURIComponent(targetId)}`;
+      const url = isCreate
+        ? API_BASE
+        : `${API_BASE}/${encodeURIComponent(targetId)}`;
       const res = await fetch(url, {
-        method: isCreate ? 'POST' : 'PUT',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        credentials: 'same-origin',
+        method: isCreate ? "POST" : "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        credentials: "same-origin",
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
@@ -280,7 +326,10 @@ export default function AdminApp() {
         return null;
       }
       if (!res.ok) {
-        setBanner({ kind: 'error', text: data.error || `Save failed (HTTP ${res.status}).` });
+        setBanner({
+          kind: "error",
+          text: data.error || `Save failed (HTTP ${res.status}).`,
+        });
         return data.fieldErrors || null;
       }
 
@@ -291,10 +340,13 @@ export default function AdminApp() {
       }
 
       setFormState(null);
-      setBanner({ kind: 'success', text: data.message || PUBLISHED_TEXT });
+      setBanner({ kind: "success", text: data.message || PUBLISHED_TEXT });
       return null;
     } catch (err) {
-      setBanner({ kind: 'error', text: err.message || 'Network error while saving.' });
+      setBanner({
+        kind: "error",
+        text: err.message || "Network error while saving.",
+      });
       return null;
     } finally {
       setSavingForm(false);
@@ -305,13 +357,16 @@ export default function AdminApp() {
     if (!deleteTarget) return;
 
     setBusyId(deleteTarget.id);
-    setBanner({ kind: 'saving', text: 'Saving…' });
+    setBanner({ kind: "saving", text: "Saving…" });
     try {
-      const res = await fetch(`${API_BASE}/${encodeURIComponent(deleteTarget.id)}`, {
-        method: 'DELETE',
-        headers: { Accept: 'application/json' },
-        credentials: 'same-origin',
-      });
+      const res = await fetch(
+        `${API_BASE}/${encodeURIComponent(deleteTarget.id)}`,
+        {
+          method: "DELETE",
+          headers: { Accept: "application/json" },
+          credentials: "same-origin",
+        },
+      );
       const data = await res.json().catch(() => ({}));
       if (res.status === 401) {
         handleSessionExpired(data.error);
@@ -328,9 +383,12 @@ export default function AdminApp() {
       }
 
       setDeleteTarget(null);
-      setBanner({ kind: 'success', text: data.message || PUBLISHED_TEXT });
+      setBanner({ kind: "success", text: data.message || PUBLISHED_TEXT });
     } catch (err) {
-      setBanner({ kind: 'error', text: err.message || 'Could not delete piece.' });
+      setBanner({
+        kind: "error",
+        text: err.message || "Could not delete piece.",
+      });
     } finally {
       setBusyId(null);
     }
@@ -384,7 +442,7 @@ export default function AdminApp() {
             <button
               type="button"
               disabled={loading || anyBusy || needsLogin || Boolean(loadError)}
-              onClick={() => setFormState({ mode: 'create', product: null })}
+              onClick={() => setFormState({ mode: "create", product: null })}
               className="border border-accent bg-accent px-4 py-1.5 text-small font-semibold text-on-accent hover:opacity-90 disabled:opacity-50"
             >
               + Add piece
@@ -400,17 +458,17 @@ export default function AdminApp() {
             role="status"
             aria-live="polite"
             className={`mb-6 flex items-center justify-between gap-4 border px-4 py-3 text-small ${
-              banner.kind === 'saving'
-                ? 'border-line bg-raised text-text'
-                : banner.kind === 'success'
-                  ? 'border-line bg-surface text-text'
-                  : 'border-accent bg-surface text-accent'
+              banner.kind === "saving"
+                ? "border-line bg-raised text-text"
+                : banner.kind === "success"
+                  ? "border-line bg-surface text-text"
+                  : "border-accent bg-surface text-accent"
             }`}
           >
             <p className="font-semibold">
-              {banner.kind === 'saving' ? 'Saving…' : banner.text}
+              {banner.kind === "saving" ? "Saving…" : banner.text}
             </p>
-            {banner.kind !== 'saving' && (
+            {banner.kind !== "saving" && (
               <button
                 type="button"
                 onClick={() => setBanner(null)}
@@ -425,10 +483,10 @@ export default function AdminApp() {
         {/* Repo context line */}
         {meta.repo && !loadError && (
           <p className="mb-5 text-xs text-muted">
-            Editing <code>{meta.productsPath}</code> in{' '}
+            Editing <code>{meta.productsPath}</code> in{" "}
             <code>
               {meta.repo}@{meta.branch}
-            </code>{' '}
+            </code>{" "}
             · Each save creates one commit.
           </p>
         )}
@@ -446,7 +504,10 @@ export default function AdminApp() {
             <p className="mt-1 text-small text-muted">
               Enter the admin password to manage products.
             </p>
-            <label htmlFor="admin-password" className="mt-5 mb-1.5 block text-small font-semibold">
+            <label
+              htmlFor="admin-password"
+              className="mt-5 mb-1.5 block text-small font-semibold"
+            >
               Password
             </label>
             <input
@@ -468,17 +529,20 @@ export default function AdminApp() {
               disabled={loginBusy || !loginPassword}
               className="mt-5 w-full border border-accent bg-accent px-4 py-2 text-small font-semibold text-on-accent hover:opacity-90 disabled:opacity-50"
             >
-              {loginBusy ? 'Signing in…' : 'Sign in'}
+              {loginBusy ? "Signing in…" : "Sign in"}
             </button>
           </form>
         ) : loadError ? (
           <div className="border border-accent bg-surface p-8">
-            <h2 className="font-display text-card text-accent">Cannot load admin data</h2>
+            <h2 className="font-display text-card text-accent">
+              Cannot load admin data
+            </h2>
             <p className="mt-2 text-small text-text">{loadError}</p>
             <p className="mt-3 text-xs text-muted">
               Check that the required Pages environment variables (
-              <code>GITHUB_TOKEN</code>, <code>GITHUB_REPO</code>, <code>GITHUB_BRANCH</code>,{' '}
-              <code>ADMIN_PASSWORD</code>, <code>SESSION_SECRET</code>) are configured.
+              <code>GITHUB_TOKEN</code>, <code>GITHUB_REPO</code>,{" "}
+              <code>GITHUB_BRANCH</code>, <code>ADMIN_PASSWORD</code>,{" "}
+              <code>SESSION_SECRET</code>) are configured.
             </p>
             <button
               type="button"
@@ -492,13 +556,20 @@ export default function AdminApp() {
           <>
             {/* Filters & search */}
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-2">
+              <div
+                role="group"
+                aria-label="Filter by status"
+                className="flex flex-wrap gap-2"
+              >
                 {[
-                  { key: 'all', label: `All (${counts.all})` },
-                  { key: 'live', label: `Available (${counts.live})` },
-                  { key: 'sold', label: `Sold (${counts.sold})` },
-                  { key: 'hidden', label: `Hidden (${counts.hidden})` },
-                  { key: 'placeholder', label: `Placeholder (${counts.placeholder})` },
+                  { key: "all", label: `All (${counts.all})` },
+                  { key: "live", label: `Available (${counts.live})` },
+                  { key: "sold", label: `Sold (${counts.sold})` },
+                  { key: "hidden", label: `Hidden (${counts.hidden})` },
+                  {
+                    key: "placeholder",
+                    label: `Placeholder (${counts.placeholder})`,
+                  },
                 ].map((tab) => (
                   <button
                     key={tab.key}
@@ -507,8 +578,8 @@ export default function AdminApp() {
                     onClick={() => setStatusFilter(tab.key)}
                     className={`border px-3 py-1.5 text-small transition-colors ${
                       statusFilter === tab.key
-                        ? 'border-accent bg-accent font-semibold text-on-accent'
-                        : 'border-hairline bg-transparent text-muted hover:border-line hover:text-text'
+                        ? "border-accent bg-accent font-semibold text-on-accent"
+                        : "border-hairline bg-transparent text-muted hover:border-line hover:text-text"
                     }`}
                   >
                     {tab.label}
@@ -535,11 +606,13 @@ export default function AdminApp() {
                 <ul className="divide-y divide-hairline">
                   {filteredProducts.map((product) => {
                     const cover = getCoverSrc(product);
-                    const statusInfo = STATUS_META[product.status] || STATUS_META.live;
-                    const isSold = product.status === 'sold';
+                    const statusInfo =
+                      STATUS_META[product.status] || STATUS_META.live;
+                    const isSold = product.status === "sold";
                     const isRowBusy = busyId === product.id;
                     const realImageCount = (product.images || []).filter(
-                      (im) => typeof im?.src === 'string' && im.src.trim() !== ''
+                      (im) =>
+                        typeof im?.src === "string" && im.src.trim() !== "",
                     ).length;
 
                     return (
@@ -582,8 +655,8 @@ export default function AdminApp() {
                               <span className="font-semibold text-text">
                                 {formatPrice(product.price)}
                               </span>
-                              {product.category ? ` · ${product.category}` : ''}
-                              {` · ${realImageCount} photo${realImageCount === 1 ? '' : 's'}`}
+                              {product.category ? ` · ${product.category}` : ""}
+                              {` · ${realImageCount} photo${realImageCount === 1 ? "" : "s"}`}
                             </p>
 
                             {product.summary && (
@@ -601,21 +674,23 @@ export default function AdminApp() {
                             onClick={() => handleToggleSold(product)}
                             className={`border px-3 py-1.5 text-small font-semibold transition-colors disabled:opacity-50 ${
                               isSold
-                                ? 'border-line bg-raised text-text hover:bg-page'
-                                : 'border-accent bg-transparent text-accent hover:bg-accent hover:text-on-accent'
+                                ? "border-line bg-raised text-text hover:bg-page"
+                                : "border-accent bg-transparent text-accent hover:bg-accent hover:text-on-accent"
                             }`}
                           >
                             {isRowBusy
-                              ? 'Saving…'
+                              ? "Saving…"
                               : isSold
-                                ? 'Mark available'
-                                : 'Mark sold'}
+                                ? "Mark available"
+                                : "Mark sold"}
                           </button>
 
                           <button
                             type="button"
                             disabled={anyBusy}
-                            onClick={() => setFormState({ mode: 'edit', product })}
+                            onClick={() =>
+                              setFormState({ mode: "edit", product })
+                            }
                             className="border border-line bg-transparent px-3 py-1.5 text-small font-semibold text-text hover:bg-raised disabled:opacity-50"
                           >
                             Edit
@@ -639,6 +714,7 @@ export default function AdminApp() {
           </>
         )}
       </main>
+      {!needsLogin && <SaveBar onSaved={fetchProducts} />}
 
       {formState && (
         <ProductFormModal
